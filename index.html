@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IYMON NURI</title>
+<link rel="icon" type="image/jpeg" href="https://i.ibb.co/ksMcZbHv/background.jpg">
+<link rel="apple-touch-icon" href="https://i.ibb.co/ksMcZbHv/background.jpg">
+<meta name="theme-color" content="#060e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IYMON NURI">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════
+   DESIGN SYSTEM — CELESTIAL GOLD THEME
+   ════════════════════════════════════════ */
+:root {
+  --gold:       #f0c040;
+  --gold2:      #e8a020;
+  --gold3:      #fffbe6;
+  --gold-glow:  rgba(240,192,64,0.35);
+  --green:      #0e4a2a;
+  --green2:     #166a3a;
+  --green3:     #1e8a4a;
+  --teal:       #0a2d3a;
+  --navy:       #060e1a;
+  --navy2:      #090f1e;
+  --navy3:      #0d1628;
+  --card-bg:    rgba(6,14,26,0.85);
+  --card-bg2:   rgba(10,20,38,0.9);
+  --border:     rgba(240,192,64,0.15);
+  --border2:    rgba(240,192,64,0.4);
+  --border3:    rgba(240,192,64,0.7);
+  --text:       #eef2f7;
+  --muted:      rgba(220,230,248,0.55);
+  --r:          12px;
+  --r2:         18px;
+  --r3:         24px;
+  --shadow:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-gold:0 4px 24px rgba(240,192,64,0.25);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  height: 100%;
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── STARFIELD BACKGROUND ── */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(14,74,42,0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(6,30,60,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(13,22,40,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Geometric pattern overlay */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(240,192,64,0.04)' stroke-width='0.8'%3E%3Cpolygon points='40,4 76,24 76,56 40,76 4,56 4,24'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cline x1='40' y1='4' x2='40' y2='76'/%3E%3Cline x1='4' y1='24' x2='76' y2='56'/%3E%3Cline x1='4' y1='56' x2='76' y2='24'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Animated particles */
+.particles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  animation: float-up linear infinite;
+  opacity: 0;
+}
+@keyframes float-up {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* ── SHELL ── */
+.shell {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ════════════════════════════════════════
+   HEADER — Celestial Orb Design
+   ════════════════════════════════════════ */
+.header {
+  text-align: center;
+  padding: 36px 20px 24px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Halo rings behind logo */
+.logo-halo {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-halo::before,
+.logo-halo::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  animation: pulse-ring 3s ease-out infinite;
+}
+.logo-halo::before {
+  inset: -12px;
+  border: 1px solid rgba(240,192,64,0.25);
+  animation-delay: 0s;
+}
+.logo-halo::after {
+  inset: -24px;
+  border: 1px solid rgba(240,192,64,0.12);
+  animation-delay: 0.8s;
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.7; }
+  50%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+
+.logo-ring {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--navy3), var(--navy3)) padding-box,
+              linear-gradient(135deg, var(--gold), var(--gold2), var(--gold)) border-box;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(240,192,64,0.4), inset 0 0 20px rgba(240,192,64,0.1);
+}
+.logo-ring img { width:100%; height:100%; object-fit:cover; }
+
+.brand {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  background: linear-gradient(135deg, #c8960a 0%, #f0c040 30%, #fffbe6 50%, #f0c040 70%, #c8960a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(240,192,64,0.5));
+  margin-bottom: 4px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(240,192,64,0.5);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hijri-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, rgba(14,74,42,0.5), rgba(10,20,38,0.7));
+  border: 1px solid var(--border2);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 16px rgba(240,192,64,0.15);
+  margin-bottom: 10px;
+}
+
+.quote {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  padding: 0 20px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ════════════════════════════════════════
+   MENU GRID — Mosaic Card Layout
+   ════════════════════════════════════════ */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 8px 14px 110px;
+}
+
+/* Special first card — full width hero */
+.mc:first-child {
+  grid-column: 1 / -1;
+  padding: 20px 24px;
+}
+
+.mc {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r2);
+  padding: 20px 12px 18px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, border-color .25s;
+  animation: cardIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* Shimmer effect on each card */
+.mc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(240,192,64,0.06) 0%, transparent 40%, rgba(240,192,64,0.03) 100%);
+  pointer-events: none;
+}
+
+/* Top accent line */
+.mc::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240,192,64,0.6), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.mc:active::after { opacity: 1; }
+
+.mc:active {
+  transform: scale(0.93) translateY(2px);
+  box-shadow: 0 12px 40px rgba(240,192,64,0.3), 0 0 0 1px var(--border2);
+  border-color: var(--border2);
+}
+
+/* Staggered card animations */
+.mc:nth-child(1) { animation-delay:.04s } .mc:nth-child(2) { animation-delay:.07s }
+.mc:nth-child(3) { animation-delay:.10s } .mc:nth-child(4) { animation-delay:.13s }
+.mc:nth-child(5) { animation-delay:.16s } .mc:nth-child(6) { animation-delay:.19s }
+.mc:nth-child(7) { animation-delay:.22s } .mc:nth-child(8) { animation-delay:.25s }
+.mc:nth-child(9) { animation-delay:.28s } .mc:nth-child(10){ animation-delay:.31s }
+.mc:nth-child(11){ animation-delay:.34s } .mc:nth-child(12){ animation-delay:.37s }
+.mc:nth-child(13){ animation-delay:.40s } .mc:nth-child(14){ animation-delay:.43s }
+.mc:nth-child(15){ animation-delay:.46s } .mc:nth-child(16){ animation-delay:.49s }
+.mc:nth-child(17){ animation-delay:.52s } .mc:nth-child(18){ animation-delay:.55s }
+.mc:nth-child(19){ animation-delay:.58s } .mc:nth-child(20){ animation-delay:.61s }
+
+@keyframes cardIn {
+  from { opacity:0; transform:scale(.85) translateY(16px); }
+  to   { opacity:1; transform:none; }
+}
+
+.mc-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(240,192,64,0.3));
+}
+.mc:first-child .mc-icon { font-size: 36px; }
+
+.mc-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+.mc:first-child .mc-name { font-size: 14px; letter-spacing: 0.5px; }
+
+/* Corner ornaments */
+.corner { position:absolute; color:rgba(240,192,64,0.3); font-size:8px; }
+.corner.tl { top:6px; left:7px; }
+.corner.br { bottom:6px; right:7px; }
+
+/* ════════════════════════════════════════
+   BOTTOM NAV — Glass bar
+   ════════════════════════════════════════ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(6,14,26,0.96);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex; z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+}
+
+.bn-item {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 9px 4px 7px;
+  cursor: pointer; gap: 3px;
+  border: none; background: none;
+  color: rgba(220,230,248,0.4);
+  font-family: 'Nunito', sans-serif;
+  font-size: 9px; font-weight: 700;
+  transition: color .2s, transform .2s;
+  position: relative;
+}
+.bn-item.active { color: var(--gold); }
+.bn-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 25%; right: 25%;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.bn-item:active { transform: scale(0.9); }
+.bn-icon { font-size: 20px; }
+
+/* ════════════════════════════════════════
+   PAGE SYSTEM
+   ════════════════════════════════════════ */
+.page { display:none; flex:1; overflow-y:auto; padding:16px 14px 100px; animation: fadeUp .35s cubic-bezier(.2,0,.2,1); }
+.page.active { display:block; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ── Back button ── */
+.pg-back {
+  display: inline-flex;
+  align-items: center; gap: 8px;
+  background: linear-gradient(135deg, rgba(14,74,42,0.4), rgba(6,30,60,0.5));
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: var(--r);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+  transition: background .2s, transform .15s;
+  letter-spacing: 0.3px;
+}
+.pg-back:active { transform: scale(0.96); background: rgba(14,74,42,0.6); }
+
+/* ── Page title ── */
+.pg-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(240,192,64,0.3));
+  letter-spacing: 1px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card-gold {
+  border-color: var(--border2);
+  background: linear-gradient(135deg, rgba(240,192,64,0.06), var(--card-bg));
+  box-shadow: var(--shadow-gold);
+}
+
+/* ════════════════════════════════════════
+   TASBEH
+   ════════════════════════════════════════ */
+.tasbeh-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .25s;
+}
+.tasbeh-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.tasbeh-card:has(.t-fill[style*="100%"])::before { opacity: 1; }
+
+.t-arab { font-family:'Amiri',serif; font-size:24px; text-align:right; direction:rtl; color:var(--gold); line-height:1.8; margin-bottom:5px; }
+.t-name { font-size:14px; font-weight:700; color:var(--text); margin-bottom:2px; }
+.t-uz   { font-size:11px; color:var(--muted); font-style:italic; margin-bottom:10px; }
+.t-bottom { display:flex; align-items:center; justify-content:space-between; }
+.t-count { font-size:32px; font-weight:800; color:var(--gold); font-family:'Cinzel',serif; }
+.t-target { font-size:12px; color:var(--muted); }
+.t-controls { display:flex; gap:8px; align-items:center; }
+
+.btn-tap {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--green3));
+  border: 2px solid rgba(240,192,64,0.35);
+  color: #fff; font-size: 24px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .12s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(14,74,42,0.5);
+}
+.btn-tap:active { transform: scale(0.82); box-shadow: 0 0 24px rgba(240,192,64,0.4); }
+
+.btn-rst {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--muted); font-size: 15px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.btn-rst:active { background: rgba(255,255,255,0.12); }
+
+.t-prog { height:4px; background:rgba(255,255,255,0.07); border-radius:4px; margin-top:10px; overflow:hidden; }
+.t-fill { height:100%; background:linear-gradient(90deg, var(--green3), var(--gold)); border-radius:4px; transition:width .4s cubic-bezier(.34,1.56,.64,1); box-shadow:0 0 6px var(--gold-glow); }
+
+.done-badge { font-size:10px; color:#6dde95; background:rgba(45,160,90,0.2); border:1px solid rgba(70,200,110,0.4); padding:2px 9px; border-radius:10px; margin-left:8px; }
+
+/* ════════════════════════════════════════
+   NAMOZ TABLE
+   ════════════════════════════════════════ */
+.sel {
+  width: 100%;
+  background: rgba(6,14,26,0.9);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--r);
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  outline: none;
+  margin-bottom: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(240,192,64,0.1);
+}
+
+.mode-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; margin-bottom: 12px;
+}
+.tab-btn { flex:1; background:none; border:none; color:var(--muted); padding:11px 8px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; transition:all .2s; }
+.tab-btn.active { background:linear-gradient(135deg,var(--green),var(--green2)); color:var(--gold); }
+
+.tbl-wrap {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden; overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+.tbl-wrap table { width:100%; border-collapse:collapse; font-size:12px; min-width:340px; }
+.tbl-wrap th { color:var(--gold); padding:11px 8px; border-bottom:1px solid rgba(240,192,64,0.2); background:rgba(14,74,42,0.3); font-weight:700; text-align:center; white-space:nowrap; font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.3px; }
+.tbl-wrap td { padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.04); text-align:center; color:var(--text); font-weight:600; }
+.tbl-wrap tr.today { background:linear-gradient(135deg,rgba(14,74,42,0.4),rgba(6,30,60,0.3)); }
+.tbl-wrap tr:last-child td { border-bottom:none; }
+
+/* ════════════════════════════════════════
+   GENDER BUTTONS
+   ════════════════════════════════════════ */
+.gender-row { display:flex; gap:10px; margin-bottom:14px; }
+.gender-btn { flex:1; padding:14px; border-radius:var(--r); border:2px solid var(--border); background:rgba(6,30,60,0.4); color:var(--muted); cursor:pointer; font-weight:700; font-family:'Nunito',sans-serif; font-size:14px; transition:all .2s; }
+.gender-btn.active { background:linear-gradient(135deg,var(--green),var(--green2)); border-color:var(--gold); color:var(--gold); box-shadow:var(--shadow-gold); }
+
+.vid-wrap { position:relative; padding-bottom:56.25%; border-radius:var(--r2); overflow:hidden; border:1px solid var(--border2); margin-top:10px; display:none; box-shadow:var(--shadow); }
+.vid-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+
+/* ════════════════════════════════════════
+   QURON / SURA
+   ════════════════════════════════════════ */
+.surah-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.surah-item {
+  background: var(--card-bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, border-color .2s, box-shadow .2s;
+  position: relative; overflow: hidden;
+}
+.surah-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.surah-item:active { transform:scale(0.94); border-color:var(--border2); box-shadow:var(--shadow-gold); }
+.surah-item:active::before { opacity:1; }
+
+.si-num { font-size:10px; color:var(--gold); margin-bottom:4px; font-weight:700; }
+.si-name { font-size:12.5px; font-weight:700; }
+
+/* Audio bar */
+.audio-bar {
+  background: linear-gradient(135deg, rgba(14,74,42,0.3), rgba(6,14,26,0.8));
+  border: 1px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 14px; margin-bottom:14px; display:none;
+  box-shadow: var(--shadow-gold);
+}
+.audio-lbl { font-size:12px; color:var(--gold); margin-bottom:8px; font-weight:700; display:flex; align-items:center; gap:7px; letter-spacing:0.3px; }
+.audio-bar audio { width:100%; height:36px; accent-color:var(--gold); outline:none; }
+
+/* Ayat blocks */
+.ayat-block { margin-bottom:10px; padding:14px; background:rgba(255,255,255,0.03); border-radius:var(--r); border:1px solid rgba(240,192,64,0.06); transition:background .2s; }
+.ayat-block:hover { background:rgba(255,255,255,0.05); }
+
+.ayat-arab-only { font-family:'Amiri',serif; font-size:23px; text-align:right; direction:rtl; color:var(--text); line-height:2.2; }
+.ayat-uzb-text  { font-size:13px; color:var(--muted); line-height:1.75; margin-top:4px; }
+.ayat-arab-combo{ font-family:'Amiri',serif; font-size:21px; text-align:right; direction:rtl; color:var(--text); line-height:2.1; margin-bottom:6px; }
+.ayat-num       { display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; background:rgba(240,192,64,0.15); border-radius:50%; font-size:10px; color:var(--gold); flex-shrink:0; font-weight:700; }
+
+.bismillah {
+  text-align:center;
+  font-family:'Amiri',serif; font-size:28px;
+  color:var(--gold);
+  direction:rtl;
+  margin:14px 0;
+  padding:14px;
+  background: linear-gradient(135deg, rgba(240,192,64,0.07), rgba(14,74,42,0.1));
+  border: 1px solid var(--border2);
+  border-radius: var(--r2);
+  line-height:1.9;
+  box-shadow: inset 0 1px 0 rgba(240,192,64,0.15);
+}
+
+.sura-hdr { text-align:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.sura-hdr-arab { font-family:'Amiri',serif; font-size:30px; color:var(--gold); direction:rtl; margin-bottom:5px; }
+.sura-hdr h3 { font-family:'Cinzel',serif; font-size:16px; font-weight:700; color:var(--gold); letter-spacing:0.5px; }
+.meta-row { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.meta-badge { font-size:10px; color:var(--muted); background:rgba(255,255,255,0.06); border:1px solid var(--border); padding:3px 10px; border-radius:10px; font-weight:600; }
+
+.surah-nav { display:flex; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+.surah-nav-btn { flex:1; background:rgba(6,30,60,0.5); border:1px solid var(--border); color:var(--text); padding:11px 8px; border-radius:var(--r); font-size:12px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; transition:all .2s; text-align:center; }
+.surah-nav-btn:active { background:var(--green); border-color:var(--gold); color:var(--gold); }
+.surah-nav-btn:disabled { opacity:0.3; pointer-events:none; }
+
+.mode-info {
+  background: linear-gradient(135deg, rgba(240,192,64,0.07), rgba(14,74,42,0.1));
+  border: 1px solid var(--border2);
+  border-radius: var(--r); padding:10px 14px; margin-bottom:12px;
+  font-size:11px; color:var(--gold); text-align:center; line-height:1.5; font-weight:600;
+}
+
+.sura-search {
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px 14px;
+  border-radius:var(--r);
+  font-family:'Nunito',sans-serif;
+  font-size:13px; outline:none; margin-bottom:12px;
+  transition:border-color .2s;
+}
+.sura-search:focus { border-color:var(--border2); }
+.sura-search::placeholder { color:rgba(220,230,248,0.3); }
+
+/* Reciter */
+.reciter-row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.reciter-btn { padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; transition:all .2s; }
+.reciter-btn.active { background:var(--green); border-color:var(--gold); color:var(--gold); }
+
+/* ════════════════════════════════════════
+   DUA CARDS
+   ════════════════════════════════════════ */
+.dua-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 18px; margin-bottom: 12px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-gold);
+}
+.dua-card::before {
+  content: '';
+  position: absolute; top:0; left:0; bottom:0; width:3px;
+  background: linear-gradient(180deg, var(--gold), var(--gold2));
+  border-radius: 3px 0 0 3px;
+}
+.dua-title { color:var(--gold); font-weight:700; font-size:13px; margin-bottom:10px; padding-left:8px; letter-spacing:0.3px; }
+.dua-arab { font-family:'Amiri',serif; font-size:21px; text-align:right; direction:rtl; color:var(--gold); line-height:1.9; margin-bottom:7px; }
+.dua-tr { font-size:12px; color:var(--text); font-style:italic; margin-bottom:4px; line-height:1.6; }
+.dua-uz { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ════════════════════════════════════════
+   HADIS
+   ════════════════════════════════════════ */
+.hadis-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border2);
+  border-radius: var(--r2); padding:22px; margin-bottom:14px;
+  position: relative; overflow:hidden;
+  box-shadow: var(--shadow-gold);
+}
+.hadis-card::before {
+  content: '❝';
+  position: absolute; top:-14px; left:10px;
+  font-size:80px; color:rgba(240,192,64,0.06); font-family:serif;
+  pointer-events:none;
+}
+.hadis-txt { font-size:15px; line-height:1.85; color:var(--text); position:relative; font-weight:400; }
+.hadis-src { font-size:11px; color:var(--gold); margin-top:12px; font-weight:700; letter-spacing:0.3px; }
+.hadis-nav { display:flex; gap:10px; margin-top:4px; }
+.hadis-btn { flex:1; background:linear-gradient(135deg,var(--green),var(--green2)); border:none; color:#fff; padding:13px; border-radius:var(--r); cursor:pointer; font-size:13px; font-weight:700; font-family:'Nunito',sans-serif; transition:transform .15s; }
+.hadis-btn:active { transform:scale(0.96); }
+.hadis-ctr { text-align:center; font-size:11px; color:var(--muted); margin-top:8px; font-weight:600; }
+
+/* ════════════════════════════════════════
+   HIJRIY
+   ════════════════════════════════════════ */
+.hijri-main {
+  text-align:center;
+  background: linear-gradient(135deg, rgba(14,74,42,0.25), rgba(6,14,26,0.9));
+  border: 2px solid var(--border2);
+  border-radius: var(--r3); padding:28px; margin-bottom:14px;
+  box-shadow: var(--shadow-gold), var(--shadow);
+}
+.hijri-day   { font-family:'Cinzel',serif; font-size:60px; font-weight:900; color:var(--gold); line-height:1; text-shadow: 0 0 30px rgba(240,192,64,0.4); }
+.hijri-month { font-family:'Cinzel',serif; font-size:22px; font-weight:700; color:var(--text); margin:6px 0; }
+.hijri-year  { font-size:14px; color:var(--muted); font-weight:600; }
+.hijri-greg  { font-size:12px; color:rgba(220,230,248,0.4); margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+
+.event-item {
+  background: rgba(14,74,42,0.2);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding:12px 14px; margin-bottom:8px;
+  display:flex; align-items:center; gap:12px;
+  transition: background .2s, border-color .2s;
+}
+.event-item:hover { background: rgba(14,74,42,0.3); border-color:var(--border2); }
+.event-icon { font-size:24px; }
+.event-name { font-weight:700; color:var(--gold); font-size:13px; }
+.event-date { font-size:10px; color:var(--muted); font-weight:600; margin-top:2px; }
+
+/* ════════════════════════════════════════
+   RAMAZON
+   ════════════════════════════════════════ */
+.ram-main {
+  background: linear-gradient(135deg, rgba(14,74,42,0.3), rgba(6,14,26,0.95));
+  border: 2px solid var(--border2);
+  border-radius: var(--r3); padding:22px; text-align:center; margin-bottom:14px;
+  box-shadow: var(--shadow-gold);
+}
+.ram-status    { color:var(--gold); font-size:14px; font-weight:700; margin-bottom:8px; letter-spacing:0.3px; }
+.ram-time      { font-family:'Cinzel',serif; font-size:50px; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; text-shadow:0 0 24px rgba(240,192,64,0.3); }
+.ram-label     { font-size:12px; color:var(--muted); margin-top:6px; font-weight:600; }
+.ram-prog-wrap { background:rgba(255,255,255,0.08); border-radius:8px; height:8px; margin-top:14px; overflow:hidden; }
+.ram-prog-fill { height:100%; background:linear-gradient(90deg,var(--green3),var(--gold)); border-radius:8px; transition:width 1s; box-shadow:0 0 8px var(--gold-glow); }
+.ram-grid      { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ram-item      { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:var(--r); padding:16px; text-align:center; }
+.ram-name      { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+.ram-val       { font-family:'Cinzel',serif; font-size:22px; font-weight:700; color:var(--gold); }
+
+/* ════════════════════════════════════════
+   QIBLA
+   ════════════════════════════════════════ */
+.qibla-wrap    { max-width:360px; margin:0 auto; text-align:center; }
+.qibla-info    { background:var(--card-bg); border:1px solid var(--border2); border-radius:var(--r2); padding:18px; margin-top:10px; box-shadow:var(--shadow-gold); }
+.qibla-deg     { font-family:'Cinzel',serif; font-size:42px; font-weight:900; color:var(--gold); text-shadow:0 0 20px rgba(240,192,64,0.4); }
+.qibla-btn     { width:100%; padding:15px; background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; border-radius:var(--r); font-size:15px; font-weight:700; cursor:pointer; margin-top:14px; font-family:'Nunito',sans-serif; letter-spacing:0.3px; box-shadow:0 4px 20px rgba(14,74,42,0.5); transition:transform .15s; }
+.qibla-btn:active { transform:scale(0.97); }
+
+/* ════════════════════════════════════════
+   99 ISM
+   ════════════════════════════════════════ */
+.names-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.name-card {
+  background: linear-gradient(135deg, rgba(14,74,42,0.4), rgba(6,30,60,0.5));
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding:13px 10px; text-align:center;
+  transition: transform .15s, border-color .2s;
+}
+.name-card:active { transform:scale(0.96); border-color:var(--border2); }
+.nc-num  { font-size:9px; color:rgba(240,192,64,0.5); margin-bottom:4px; font-weight:700; }
+.nc-arab { font-family:'Amiri',serif; font-size:22px; color:var(--gold); direction:rtl; margin-bottom:4px; }
+.nc-uz   { font-size:10px; color:var(--muted); line-height:1.4; font-weight:600; }
+
+/* ════════════════════════════════════════
+   KITOBLAR
+   ════════════════════════════════════════ */
+.book-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding:15px; display:flex; align-items:center; gap:13px;
+  cursor:pointer; transition:background .2s, border-color .2s; margin-bottom:8px;
+}
+.book-item:active { background:rgba(255,255,255,0.1); border-color:var(--border2); }
+.bi-icon   { font-size:30px; flex-shrink:0; }
+.bi-title  { font-weight:700; color:var(--gold); font-size:13px; margin-bottom:3px; }
+.bi-author { font-size:10px; color:var(--muted); font-weight:600; }
+.bi-arr    { color:rgba(240,192,64,0.4); font-size:22px; margin-left:auto; flex-shrink:0; }
+
+/* ════════════════════════════════════════
+   ISLOM DINI — Accordion
+   ════════════════════════════════════════ */
+.islam-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; margin-bottom:8px; transition:border-color .2s; }
+.islam-card:has(.ic-body.open) { border-color:var(--border2); }
+.ic-hdr { display:flex; align-items:center; gap:10px; padding:14px; cursor:pointer; transition:background .2s; }
+.ic-hdr:active { background:rgba(255,255,255,0.06); }
+.ic-icon  { font-size:20px; }
+.ic-title { font-weight:700; color:var(--gold); flex:1; font-size:13px; letter-spacing:0.2px; }
+.ic-body { font-size:12px; color:var(--muted); line-height:1.85; max-height:0; overflow:hidden; transition:max-height .35s cubic-bezier(.4,0,.2,1), padding .3s; padding:0 14px; }
+.ic-body.open { max-height:600px; padding:0 14px 14px; }
+
+/* ════════════════════════════════════════
+   AI CHAT
+   ════════════════════════════════════════ */
+.ai-chat {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--r2); height:50vh; min-height:280px;
+  overflow-y:auto; padding:14px;
+  display:flex; flex-direction:column; gap:10px; margin-bottom:12px;
+}
+.ai-user { background:linear-gradient(135deg,var(--green),var(--green3)); color:#fff; padding:10px 14px; border-radius:16px 16px 4px 16px; max-width:85%; align-self:flex-end; font-size:13px; line-height:1.6; box-shadow:0 2px 12px rgba(14,74,42,0.4); }
+.ai-bot  { background:rgba(255,255,255,0.07); color:var(--text); padding:10px 14px; border-radius:16px 16px 16px 4px; max-width:92%; align-self:flex-start; font-size:12px; line-height:1.8; border:1px solid var(--border); }
+.ai-typing { color:rgba(240,192,64,0.7); font-size:11px; align-self:flex-start; padding:4px 8px; animation: blink 1s ease infinite; }
+@keyframes blink { 50% { opacity:0.4; } }
+
+.ai-suggestions { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
+.ai-sugg { background:rgba(240,192,64,0.08); border:1px solid var(--border2); color:var(--gold); padding:7px 13px; border-radius:22px; font-size:11px; cursor:pointer; white-space:nowrap; font-family:'Nunito',sans-serif; font-weight:700; transition:background .2s; }
+.ai-sugg:active { background:rgba(240,192,64,0.18); }
+
+.ai-row { display:flex; gap:8px; }
+.ai-input { flex:1; padding:12px 14px; border-radius:var(--r); border:1px solid var(--border); background:rgba(255,255,255,0.07); color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none; transition:border-color .2s; min-width:0; }
+.ai-input:focus { border-color:var(--border2); }
+.ai-input::placeholder { color:rgba(220,230,248,0.3); }
+.ai-send { background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; padding:12px 16px; border-radius:var(--r); cursor:pointer; font-size:18px; flex-shrink:0; transition:transform .15s; box-shadow:0 4px 16px rgba(14,74,42,0.4); }
+.ai-send:active { transform:scale(0.92); }
+
+/* ════════════════════════════════════════
+   QUIZ
+   ════════════════════════════════════════ */
+.quiz-stats { display:flex; justify-content:space-around; background:var(--card-bg); border:1px solid var(--border); border-radius:var(--r); padding:16px; margin-bottom:14px; }
+.qs-num { font-family:'Cinzel',serif; font-size:28px; font-weight:900; color:var(--gold); text-align:center; }
+.qs-lbl { font-size:10px; color:var(--muted); text-align:center; font-weight:700; letter-spacing:0.3px; }
+.quiz-level-bar { display:flex; align-items:center; background:rgba(255,255,255,0.05); border-radius:var(--r); padding:11px 14px; margin-bottom:14px; gap:12px; border:1px solid var(--border); }
+.ql-txt { color:var(--gold); font-weight:700; font-size:13px; white-space:nowrap; font-family:'Cinzel',serif; }
+.ql-prog-wrap { flex:1; background:rgba(255,255,255,0.08); border-radius:4px; height:8px; overflow:hidden; }
+.ql-prog-fill { height:100%; background:linear-gradient(90deg,var(--green3),var(--gold)); border-radius:4px; transition:width .5s cubic-bezier(.34,1.56,.64,1); }
+.ql-info { font-size:10px; color:var(--muted); white-space:nowrap; font-weight:700; }
+
+.quiz-card { background:rgba(0,0,0,0.5); border:2px solid var(--border2); border-radius:var(--r3); padding:22px; box-shadow:var(--shadow-gold); }
+.q-num  { font-size:11px; color:var(--gold); margin-bottom:8px; font-weight:700; letter-spacing:0.5px; }
+.q-text { font-size:15px; color:#fff; line-height:1.7; margin-bottom:18px; font-weight:700; }
+.q-options { display:flex; flex-direction:column; gap:10px; }
+.q-opt { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:var(--r); padding:14px; color:#fff; font-size:13px; cursor:pointer; font-family:'Nunito',sans-serif; text-align:left; transition:background .15s, border-color .15s; font-weight:600; }
+.q-opt:active { background:rgba(255,255,255,0.12); }
+.q-opt.correct { background:rgba(14,74,42,0.6); border-color:#4caf50; color:#90ee90; }
+.q-opt.wrong   { background:rgba(183,28,28,0.5); border-color:#f44336; color:#ffa0a0; }
+.q-next { width:100%; padding:14px; background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; border-radius:var(--r); font-size:14px; font-weight:700; cursor:pointer; margin-top:14px; display:none; font-family:'Nunito',sans-serif; letter-spacing:0.3px; }
+
+.quiz-result { text-align:center; background:var(--card-bg); border:2px solid var(--gold); border-radius:var(--r3); padding:30px; display:none; box-shadow:var(--shadow-gold); }
+.qr-emoji  { font-size:58px; }
+.qr-score  { font-family:'Cinzel',serif; font-size:40px; font-weight:900; color:var(--gold); margin:10px 0; }
+.qr-msg    { font-size:14px; color:var(--text); margin-bottom:6px; font-weight:600; }
+.qr-level  { font-size:12px; color:var(--gold); font-weight:700; }
+.qr-btns   { display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+.qr-btn    { background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; padding:12px 22px; border-radius:var(--r); font-size:13px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; }
+.qr-btn.sec { background:rgba(255,255,255,0.1); }
+
+/* ════════════════════════════════════════
+   QURON LEARN
+   ════════════════════════════════════════ */
+.ql-tabs { display:flex; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; margin-bottom:14px; }
+.ql-tab { flex:1; background:none; border:none; color:var(--muted); padding:11px 4px; font-size:11px; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; transition:all .2s; }
+.ql-tab.active { background:linear-gradient(135deg,var(--green),var(--green2)); color:var(--gold); }
+
+.harflar-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.harf-card { background:rgba(255,255,255,0.07); border:1px solid var(--border); border-radius:var(--r); padding:13px 5px; text-align:center; cursor:pointer; transition:transform .15s, background .2s, border-color .2s; }
+.harf-card:active { transform:scale(0.92); background:rgba(240,192,64,0.12); border-color:var(--border2); }
+.harf-arab { font-family:'Amiri',serif; font-size:28px; color:var(--gold); display:block; margin-bottom:3px; }
+.harf-name { font-size:9px; color:var(--muted); font-weight:700; }
+
+.harf-detail {
+  background: linear-gradient(135deg, rgba(14,74,42,0.2), rgba(6,14,26,0.9));
+  border: 2px solid var(--gold);
+  border-radius: var(--r2); padding:22px; text-align:center; display:none; margin-top:14px;
+  animation: fadeUp .3s; box-shadow:var(--shadow-gold);
+}
+.harf-audio-btn { background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; padding:11px 22px; border-radius:var(--r); font-size:13px; font-weight:700; cursor:pointer; margin-top:12px; font-family:'Nunito',sans-serif; }
+
+.tajwid-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--r); padding:14px; margin-bottom:10px; }
+.tj-title    { color:var(--gold); font-weight:700; font-size:13px; margin-bottom:7px; }
+.tj-body     { font-size:12px; color:var(--muted); line-height:1.8; }
+
+.vid-item { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:var(--r); padding:14px; display:flex; align-items:center; gap:12px; cursor:pointer; margin-bottom:8px; transition:background .2s; }
+.vid-item:active { background:rgba(255,255,255,0.1); }
+.vi-title { font-size:13px; font-weight:700; color:var(--text); }
+.vi-sub   { font-size:10px; color:var(--muted); margin-top:2px; font-weight:600; }
+
+/* ════════════════════════════════════════
+   NOTIFICATIONS
+   ════════════════════════════════════════ */
+.notif-status { text-align:center; padding:12px 14px; font-size:12px; color:var(--muted); background:var(--card-bg); border-radius:var(--r); margin-bottom:14px; border:1px solid var(--border); font-weight:600; }
+.notif-grant  { width:100%; padding:13px; background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; border-radius:var(--r); font-size:14px; font-weight:700; cursor:pointer; margin-bottom:14px; font-family:'Nunito',sans-serif; box-shadow:0 4px 20px rgba(14,74,42,0.5); }
+.notif-row    { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--r); padding:14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.notif-name   { font-weight:700; font-size:13px; color:var(--text); }
+.notif-time   { font-size:11px; color:var(--gold); margin-top:2px; font-weight:700; }
+
+.toggle { width:50px; height:28px; background:rgba(255,255,255,0.12); border-radius:14px; position:relative; cursor:pointer; border:none; transition:background .3s; flex-shrink:0; }
+.toggle.on { background:var(--green3); }
+.toggle::after { content:''; position:absolute; top:4px; left:4px; width:20px; height:20px; background:#fff; border-radius:50%; transition:transform .3s cubic-bezier(.34,1.56,.64,1); box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+.toggle.on::after { transform:translateX(22px); }
+
+/* ════════════════════════════════════════
+   COMMENTS
+   ════════════════════════════════════════ */
+.comment-form { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--r2); padding:16px; margin-bottom:16px; }
+.cf-inp  { width:100%; background:rgba(255,255,255,0.06); border:1px solid var(--border); color:#fff; padding:11px 13px; border-radius:var(--r); font-family:'Nunito',sans-serif; font-size:13px; outline:none; margin-bottom:8px; transition:border-color .2s; }
+.cf-inp:focus  { border-color:var(--border2); }
+.cf-ta   { width:100%; background:rgba(255,255,255,0.06); border:1px solid var(--border); color:#fff; padding:11px 13px; border-radius:var(--r); font-family:'Nunito',sans-serif; font-size:13px; outline:none; height:90px; resize:none; margin-bottom:8px; transition:border-color .2s; }
+.cf-ta:focus  { border-color:var(--border2); }
+.cf-inp::placeholder, .cf-ta::placeholder { color:rgba(220,230,248,0.25); }
+.cf-send { width:100%; padding:13px; background:linear-gradient(135deg,var(--green),var(--green3)); border:none; color:#fff; border-radius:var(--r); font-weight:700; font-size:14px; cursor:pointer; font-family:'Nunito',sans-serif; box-shadow:0 4px 16px rgba(14,74,42,0.4); }
+
+.comment-item { background:rgba(255,255,255,0.05); border-radius:var(--r); padding:13px 14px; border-left:3px solid var(--gold); margin-bottom:8px; }
+.ci-hdr  { display:flex; justify-content:space-between; margin-bottom:5px; align-items:center; }
+.ci-user { font-weight:700; color:var(--gold); font-size:12px; }
+.ci-time { font-size:9px; color:rgba(255,255,255,0.3); }
+.ci-body { font-size:13px; line-height:1.6; color:var(--text); }
+
+.loading { text-align:center; padding:30px; color:var(--gold); font-size:14px; font-weight:600; }
+
+/* ════════════════════════════════════════
+   SCROLLBAR
+   ════════════════════════════════════════ */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(240,192,64,0.25); border-radius:2px; }
+
+/* ════════════════════════════════════════
+   INSTALL BUTTON
+   ════════════════════════════════════════ */
+.install-btn { display:none; width:100%; padding:12px; background:linear-gradient(135deg,#c44b00,#9c3600); color:#fff; font-family:'Nunito',sans-serif; font-weight:700; font-size:13px; border:none; cursor:pointer; align-items:center; justify-content:center; gap:7px; }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<div class="shell">
+
+<!-- ════ HEADER ════ -->
+<div class="header" id="app-header">
+  <div class="logo-halo">
+    <div class="logo-ring">
+      <img src="https://i.ibb.co/ksMcZbHv/background.jpg" alt="IYMON NURI"
+           onerror="this.parentElement.style.background='linear-gradient(135deg,#0e4a2a,#0d47a1)';this.style.display='none'">
+    </div>
+  </div>
+  <div class="brand">IYMON NURI</div>
+  <div class="brand-sub">Islomiy Ilm Markazi</div>
+  <div class="hijri-badge" id="hijri-badge">📅 Yuklanmoqda...</div>
+  <div class="quote">"Alloh siz bilan bo'lsa, hech narsa sizni yenga olmaydi"</div>
+</div>
+
+<!-- ════ MAIN MENU ════ -->
+<div class="menu" id="main-menu">
+  <div class="mc" onclick="openPage('namoz')"><span class="corner tl">✦</span><span class="mc-icon">⏰</span><div class="mc-name">Namoz Vaqtlari</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('poklanish')"><span class="corner tl">✦</span><span class="mc-icon">🚿</span><div class="mc-name">Poklanish</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('tasbeh')"><span class="corner tl">✦</span><span class="mc-icon">📿</span><div class="mc-name">Tasbeh</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('quron-zam')"><span class="corner tl">✦</span><span class="mc-icon">📖</span><div class="mc-name">Zam Suralar</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('quron-uzb')"><span class="corner tl">✦</span><span class="mc-icon">🌍</span><div class="mc-name">Qur'on Ma'nosi</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('quron-ara')"><span class="corner tl">✦</span><span class="mc-icon">🕋</span><div class="mc-name">Qur'on Arabcha</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('duolar')"><span class="corner tl">✦</span><span class="mc-icon">🤲</span><div class="mc-name">Duolar</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('hadislar')"><span class="corner tl">✦</span><span class="mc-icon">📜</span><div class="mc-name">Hadislar</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('hijri')"><span class="corner tl">✦</span><span class="mc-icon">🌙</span><div class="mc-name">Hijriy Taqvim</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('ramazon')"><span class="corner tl">✦</span><span class="mc-icon">🌒</span><div class="mc-name">Ramazon</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('qibla')"><span class="corner tl">✦</span><span class="mc-icon">🧭</span><div class="mc-name">Qibla</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('ism99')"><span class="corner tl">✦</span><span class="mc-icon">✨</span><div class="mc-name">99 Ism</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('kitoblar')"><span class="corner tl">✦</span><span class="mc-icon">📚</span><div class="mc-name">Kitoblar</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('islomdin')"><span class="corner tl">✦</span><span class="mc-icon">☪️</span><div class="mc-name">Islom dini</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('ai')"><span class="corner tl">✦</span><span class="mc-icon">🤖</span><div class="mc-name">AI Savol-Javob</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('quiz')"><span class="corner tl">✦</span><span class="mc-icon">🧠</span><div class="mc-name">Islomiy Test</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('quronlearn')"><span class="corner tl">✦</span><span class="mc-icon">🔤</span><div class="mc-name">Quron O'qish</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('comments')"><span class="corner tl">✦</span><span class="mc-icon">💬</span><div class="mc-name">Izohlar</div><span class="corner br">✦</span></div>
+  <div class="mc" onclick="openPage('notif')"><span class="corner tl">✦</span><span class="mc-icon">🔔</span><div class="mc-name">Eslatma</div><span class="corner br">✦</span></div>
+</div>
+
+<!-- ════ PAGES ════ -->
+<div class="page" id="page-namoz">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">⏰ Namoz Vaqtlari</div>
+  <select class="sel" id="citySelect" onchange="saveCity();fetchNamoz()">
+    <option value="Tashkent">Toshkent</option><option value="Samarkand">Samarqand</option>
+    <option value="Bukhara">Buxoro</option><option value="Andijan">Andijon</option>
+    <option value="Namangan">Namangan</option><option value="Fergana">Farg'ona</option>
+    <option value="Nukus">Nukus</option><option value="Termez">Termiz</option>
+    <option value="Navoi">Navoiy</option><option value="Gulistan">Guliston</option>
+    <option value="Jizzakh">Jizzax</option><option value="Urgench">Urganch</option>
+    <option value="Karshi">Qarshi</option><option value="Kokand">Qo'qon</option>
+  </select>
+  <div class="mode-tabs">
+    <button class="tab-btn active" onclick="setNamozMode('daily',this)">Kunlik</button>
+    <button class="tab-btn" onclick="setNamozMode('monthly',this)">Oylik</button>
+  </div>
+  <div class="tbl-wrap" id="namoz-result"><div class="loading">⏳ Yuklanmoqda...</div></div>
+</div>
+
+<div class="page" id="page-poklanish">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🚿 Poklanish</div>
+  <div class="gender-row">
+    <button class="gender-btn" id="bm" onclick="showTahorat('male')">👨 Erkaklar</button>
+    <button class="gender-btn" id="bf" onclick="showTahorat('female')">👩 Ayollar</button>
+  </div>
+  <div class="vid-wrap" id="vm"><iframe src="https://www.youtube.com/embed/K84jsd59a0Y" allowfullscreen></iframe></div>
+  <div class="vid-wrap" id="vf"><iframe src="https://www.youtube.com/embed/quVqtpkYwNI" allowfullscreen></iframe></div>
+  <div class="card" id="tahorat-txt" style="text-align:center;color:var(--muted);margin-top:12px">Jinsni tanlang</div>
+</div>
+
+<div class="page" id="page-tasbeh">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">📿 Tasbehlar</div>
+  <div id="tasbeh-grid"></div>
+</div>
+
+<div class="page" id="page-quron-zam">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">📖 Zam Suralar</div>
+  <div class="audio-bar" id="ab-zam"><div class="audio-lbl">🎵 <span id="al-zam">Audio</span></div><audio id="aud-zam" controls></audio></div>
+  <div id="qzam-list"></div>
+  <div id="qzam-content"></div>
+</div>
+
+<div class="page" id="page-quron-uzb">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🌍 Qur'on Ma'nosi (O'zbekcha)</div>
+  <div class="audio-bar" id="ab-uzb"><div class="audio-lbl">🎵 <span id="al-uzb">Audio</span></div><audio id="aud-uzb" controls></audio></div>
+  <div id="quzb-list"></div>
+  <div id="quzb-content"></div>
+</div>
+
+<div class="page" id="page-quron-ara">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🕋 Qur'on Arabcha</div>
+  <div id="reciter-section" style="margin-bottom:12px;display:none">
+    <div style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700;letter-spacing:0.3px">🎤 Qori tanlang:</div>
+    <div class="reciter-row" id="reciter-row"></div>
+  </div>
+  <div class="audio-bar" id="ab-ara"><div class="audio-lbl">🎵 <span id="al-ara">Audio</span></div><audio id="aud-ara" controls></audio></div>
+  <div id="qara-list"></div>
+  <div id="qara-content"></div>
+</div>
+
+<div class="page" id="page-duolar">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🤲 Kunlik Duolar</div>
+  <div id="duolar-list"></div>
+</div>
+
+<div class="page" id="page-hadislar">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">📜 Hadislar</div>
+  <div class="hadis-card"><div class="hadis-txt" id="hadis-txt"></div><div class="hadis-src" id="hadis-src"></div></div>
+  <div class="hadis-nav">
+    <button class="hadis-btn" onclick="prevHadis()">⬅ Oldingi</button>
+    <button class="hadis-btn" onclick="nextHadis()">Keyingi ➡</button>
+  </div>
+  <div class="hadis-ctr" id="hadis-ctr"></div>
+</div>
+
+<div class="page" id="page-hijri">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🌙 Hijriy Taqvim</div>
+  <div class="hijri-main">
+    <div class="hijri-day" id="h-day">--</div>
+    <div class="hijri-month" id="h-month">---</div>
+    <div class="hijri-year" id="h-year">---- Hijriy</div>
+    <div class="hijri-greg" id="h-greg">Milodiy: ---</div>
+  </div>
+  <div style="color:var(--gold);font-weight:700;font-size:13px;margin-bottom:10px;font-family:'Cinzel',serif;letter-spacing:0.5px">📅 Islomiy bayramlar</div>
+  <div id="hijri-events"></div>
+</div>
+
+<div class="page" id="page-ramazon">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🌒 Ramazon Vaqtlari</div>
+  <select class="sel" id="ram-city" onchange="loadRamazon()">
+    <option value="Tashkent">Toshkent</option><option value="Samarkand">Samarqand</option>
+    <option value="Bukhara">Buxoro</option><option value="Andijan">Andijon</option>
+    <option value="Namangan">Namangan</option><option value="Fergana">Farg'ona</option>
+    <option value="Nukus">Nukus</option><option value="Termez">Termiz</option>
+  </select>
+  <div class="ram-main">
+    <div class="ram-status" id="ram-status">⏳ Hisoblanmoqda...</div>
+    <div class="ram-time" id="ram-countdown">--:--:--</div>
+    <div class="ram-label" id="ram-label"></div>
+    <div class="ram-prog-wrap"><div class="ram-prog-fill" id="ram-prog" style="width:0%"></div></div>
+  </div>
+  <div class="ram-grid">
+    <div class="ram-item"><div class="ram-name">🌅 Sahur</div><div class="ram-val" id="r-sahur">--:--</div></div>
+    <div class="ram-item"><div class="ram-name">🌆 Iftor</div><div class="ram-val" id="r-iftor">--:--</div></div>
+    <div class="ram-item"><div class="ram-name">☀️ Peshin</div><div class="ram-val" id="r-peshin">--:--</div></div>
+    <div class="ram-item"><div class="ram-name">🌤 Asr</div><div class="ram-val" id="r-asr">--:--</div></div>
+  </div>
+</div>
+
+<div class="page" id="page-qibla">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🧭 Qibla Yo'nalishi</div>
+  <div class="qibla-wrap">
+    <svg width="230" height="230" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" style="margin:16px auto;display:block;filter:drop-shadow(0 0 20px rgba(240,192,64,0.25))">
+      <defs>
+        <radialGradient id="compassGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0e1f38"/>
+          <stop offset="100%" stop-color="#060e1a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="115" cy="115" r="112" fill="url(#compassGrad)" stroke="#f0c040" stroke-width="2"/>
+      <circle cx="115" cy="115" r="92" fill="none" stroke="rgba(240,192,64,0.12)" stroke-width="1"/>
+      <circle cx="115" cy="115" r="72" fill="none" stroke="rgba(240,192,64,0.07)" stroke-width="1"/>
+      <text x="115" y="22" text-anchor="middle" fill="#f0c040" font-size="13" font-family="Cinzel,serif" font-weight="700">Sh</text>
+      <text x="115" y="217" text-anchor="middle" fill="#f0c040" font-size="13" font-family="Cinzel,serif" font-weight="700">J</text>
+      <text x="13" y="120" text-anchor="middle" fill="#f0c040" font-size="13" font-family="Cinzel,serif" font-weight="700">G'</text>
+      <text x="217" y="120" text-anchor="middle" fill="#f0c040" font-size="13" font-family="Cinzel,serif" font-weight="700">Sh</text>
+      <!-- Degree marks -->
+      <g stroke="rgba(240,192,64,0.2)" stroke-width="0.8">
+        <line x1="115" y1="24" x2="115" y2="32"/><line x1="115" y1="198" x2="115" y2="206"/>
+        <line x1="24" y1="115" x2="32" y2="115"/><line x1="198" y1="115" x2="206" y2="115"/>
+      </g>
+      <g id="qibla-arrow" style="transform-origin:115px 115px;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.34,1.56,.64,1)">
+        <polygon points="115,26 123,115 107,115" fill="url(#arrowGrad)"/>
+        <defs><linearGradient id="arrowGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0c040"/><stop offset="100%" stop-color="#c8960a"/></linearGradient></defs>
+        <polygon points="115,204 123,115 107,115" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="115" cy="115" r="10" fill="#f0c040" stroke="#060e1a" stroke-width="3"/>
+        <text x="115" y="60" text-anchor="middle" font-size="18">🕋</text>
+      </g>
+    </svg>
+    <div class="qibla-info">
+      <div class="qibla-deg" id="qibla-deg">--°</div>
+      <div style="color:var(--text);font-size:13px;margin-top:6px;font-weight:600">Qibla yo'nalishi (Makka)</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px" id="qibla-note">Joylashuvni aniqlash uchun bosing</div>
+    </div>
+    <button class="qibla-btn" onclick="findQibla()">📍 Joylashuvimni aniqlash</button>
+  </div>
+</div>
+
+<div class="page" id="page-ism99">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">✨ Allohning 99 ismi</div>
+  <div class="names-grid" id="names-grid"></div>
+</div>
+
+<div class="page" id="page-kitoblar">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">📚 Islomiy Kitoblar</div>
+  <div id="kitoblar-list"></div>
+</div>
+
+<div class="page" id="page-islomdin">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">☪️ Islom dini</div>
+  <div id="islom-list"></div>
+</div>
+
+<div class="page" id="page-ai">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🤖 AI Savol-Javob</div>
+  <div class="ai-suggestions">
+    <span class="ai-sugg" onclick="askAI(this.innerText)">Namoz qanday o'qiladi?</span>
+    <span class="ai-sugg" onclick="askAI(this.innerText)">Ro'za nima?</span>
+    <span class="ai-sugg" onclick="askAI(this.innerText)">Zakot haqida</span>
+    <span class="ai-sugg" onclick="askAI(this.innerText)">Tahorat qanday?</span>
+  </div>
+  <div class="ai-chat" id="ai-chat">
+    <div class="ai-bot">Assalomu alaykum! 🌙 Islomiy savolaringizga javob beruvchi AI yordamchiman. Savolingizni yozing!</div>
+  </div>
+  <div class="ai-row">
+    <input type="text" class="ai-input" id="ai-input" placeholder="Savolingizni yozing..." onkeydown="if(event.key==='Enter')sendAI()">
+    <button class="ai-send" onclick="sendAI()">➤</button>
+  </div>
+</div>
+
+<div class="page" id="page-quiz">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🧠 Islomiy Test</div>
+  <div class="quiz-stats">
+    <div><div class="qs-num" id="qScore">0</div><div class="qs-lbl">To'g'ri</div></div>
+    <div><div class="qs-num" id="qTotal">0</div><div class="qs-lbl">Jami</div></div>
+    <div><div class="qs-num" id="qStreak">0</div><div class="qs-lbl">🔥 Seria</div></div>
+  </div>
+  <div class="quiz-level-bar">
+    <div class="ql-txt" id="qLevelTxt">Level 1</div>
+    <div class="ql-prog-wrap"><div class="ql-prog-fill" id="qLevelProg" style="width:0%"></div></div>
+    <div class="ql-info" id="qLevelInfo">0/10</div>
+  </div>
+  <div class="quiz-card" id="quiz-card">
+    <div class="q-num" id="qNum">1-savol</div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-options" id="qOptions"></div>
+    <button class="q-next" id="qNext" onclick="nextQuiz()">Keyingi ➡</button>
+  </div>
+  <div class="quiz-result" id="quiz-result">
+    <div class="qr-emoji" id="qResEmoji">⭐</div>
+    <div class="qr-score" id="qResScore"></div>
+    <div class="qr-msg" id="qResMsg"></div>
+    <div class="qr-level" id="qResLevel"></div>
+    <div class="qr-btns">
+      <button class="qr-btn" onclick="nextLevel()">➡ Keyingi Level</button>
+      <button class="qr-btn sec" onclick="restartQuiz()">🔄 Boshidan</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-quronlearn">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🔤 Quron O'qish</div>
+  <div class="ql-tabs">
+    <button class="ql-tab active" onclick="setQLTab('harflar',this)">Harflar</button>
+    <button class="ql-tab" onclick="setQLTab('tajwid',this)">Tajvid</button>
+    <button class="ql-tab" onclick="setQLTab('darslar',this)">Darslar</button>
+  </div>
+  <div id="ql-harflar"></div>
+  <div id="ql-tajwid" style="display:none"></div>
+  <div id="ql-darslar" style="display:none"></div>
+</div>
+
+<div class="page" id="page-comments">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">💬 Izohlar</div>
+  <div class="comment-form">
+    <input type="text" class="cf-inp" id="commentName" placeholder="Ismingiz (ixtiyoriy)">
+    <textarea class="cf-ta" id="commentText" placeholder="Izohingizni yozing..."></textarea>
+    <button class="cf-send" onclick="sendComment()">✉️ Yuborish</button>
+  </div>
+  <div id="commentsList"><div class="loading">Yuklanmoqda...</div></div>
+</div>
+
+<div class="page" id="page-notif">
+  <div class="pg-back" onclick="backHome()">← Orqaga</div>
+  <div class="pg-title">🔔 Namoz Eslatmasi</div>
+  <div class="notif-status" id="notif-status">🔔 Tekshirilmoqda...</div>
+  <button class="notif-grant" onclick="reqNotif()">🔔 Ruxsat berish</button>
+  <div id="notif-list"></div>
+</div>
+
+<!-- ════ BOTTOM NAV ════ -->
+<div class="bottom-nav">
+  <button class="bn-item active" id="bn-home" onclick="backHome()"><span class="bn-icon">🏠</span>Bosh</button>
+  <button class="bn-item" id="bn-namoz" onclick="openPage('namoz')"><span class="bn-icon">⏰</span>Namoz</button>
+  <button class="bn-item" id="bn-tasbeh" onclick="openPage('tasbeh')"><span class="bn-icon">📿</span>Tasbeh</button>
+  <button class="bn-item" id="bn-quron" onclick="openPage('quron-zam')"><span class="bn-icon">📖</span>Qur'on</button>
+  <button class="bn-item" id="bn-ai" onclick="openPage('ai')"><span class="bn-icon">🤖</span>AI</button>
+</div>
+
+<button id="install-btn" class="install-btn" onclick="installPWA()">📲 ILOVANI O'RNATISH</button>
+
+</div><!-- .shell -->
+
+<script>
+// ═══════════ PARTICLES ═══════════
+(function(){
+  const c = document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*3+1;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*15}s;
+      opacity:0;
+    `;
+    c.appendChild(p);
+  }
+})();
+
+// ═══════════ DATA ═══════════
+const SURAS=[
+  {n:1,name:"Al-Fotiha",arab:"الفاتحة",juz:1,joy:"Makka",ayat:7},
+  {n:2,name:"Al-Baqara",arab:"البقرة",juz:1,joy:"Madina",ayat:286},
+  {n:3,name:"Ali Imron",arab:"آل عمران",juz:3,joy:"Madina",ayat:200},
+  {n:4,name:"An-Niso",arab:"النساء",juz:4,joy:"Madina",ayat:176},
+  {n:5,name:"Al-Moida",arab:"المائدة",juz:6,joy:"Madina",ayat:120},
+  {n:6,name:"Al-An'om",arab:"الأنعام",juz:7,joy:"Makka",ayat:165},
+  {n:7,name:"Al-A'rof",arab:"الأعراف",juz:8,joy:"Makka",ayat:206},
+  {n:8,name:"Al-Anfol",arab:"الأنفال",juz:9,joy:"Madina",ayat:75},
+  {n:9,name:"At-Tavba",arab:"التوبة",juz:10,joy:"Madina",ayat:129},
+  {n:10,name:"Yunus",arab:"يونس",juz:11,joy:"Makka",ayat:109},
+  {n:36,name:"Yosin",arab:"يس",juz:22,joy:"Makka",ayat:83},
+  {n:55,name:"Rohman",arab:"الرحمن",juz:27,joy:"Madina",ayat:78},
+  {n:67,name:"Mulk",arab:"الملك",juz:29,joy:"Makka",ayat:30},
+  {n:78,name:"Naba",arab:"النبأ",juz:30,joy:"Makka",ayat:40},
+  {n:87,name:"A'lo",arab:"الأعلى",juz:30,joy:"Makka",ayat:19},
+  {n:89,name:"Fajr",arab:"الفجر",juz:30,joy:"Makka",ayat:30},
+  {n:91,name:"Shams",arab:"الشمس",juz:30,joy:"Makka",ayat:15},
+  {n:93,name:"Zuho",arab:"الضحى",juz:30,joy:"Makka",ayat:11},
+  {n:94,name:"Sharh",arab:"الشرح",juz:30,joy:"Makka",ayat:8},
+  {n:95,name:"Tiyn",arab:"التين",juz:30,joy:"Makka",ayat:8},
+  {n:96,name:"Alaq",arab:"العلق",juz:30,joy:"Makka",ayat:19},
+  {n:97,name:"Qadr",arab:"القدر",juz:30,joy:"Makka",ayat:5},
+  {n:98,name:"Bayyina",arab:"البينة",juz:30,joy:"Madina",ayat:8},
+  {n:99,name:"Zilzila",arab:"الزلزلة",juz:30,joy:"Madina",ayat:8},
+  {n:100,name:"Odiyot",arab:"العاديات",juz:30,joy:"Makka",ayat:11},
+  {n:101,name:"Qoria",arab:"القارعة",juz:30,joy:"Makka",ayat:11},
+  {n:102,name:"Takasur",arab:"التكاثر",juz:30,joy:"Makka",ayat:8},
+  {n:103,name:"Asr",arab:"العصر",juz:30,joy:"Makka",ayat:3},
+  {n:104,name:"Humaza",arab:"الهمزة",juz:30,joy:"Makka",ayat:9},
+  {n:105,name:"Fil",arab:"الفيل",juz:30,joy:"Makka",ayat:5},
+  {n:106,name:"Quraysh",arab:"قريش",juz:30,joy:"Makka",ayat:4},
+  {n:107,name:"Ma'un",arab:"الماعون",juz:30,joy:"Makka",ayat:7},
+  {n:108,name:"Kavsar",arab:"الكوثر",juz:30,joy:"Makka",ayat:3},
+  {n:109,name:"Kofirun",arab:"الكافرون",juz:30,joy:"Makka",ayat:6},
+  {n:110,name:"Nasr",arab:"النصر",juz:30,joy:"Madina",ayat:3},
+  {n:111,name:"Masad",arab:"المسد",juz:30,joy:"Makka",ayat:5},
+  {n:112,name:"Ixlos",arab:"الإخلاص",juz:30,joy:"Makka",ayat:4},
+  {n:113,name:"Falaq",arab:"الفلق",juz:30,joy:"Makka",ayat:5},
+  {n:114,name:"Nos",arab:"الناس",juz:30,joy:"Makka",ayat:6}
+];
+
+const TASBEHLAR=[
+  {name:"Subhanalloh",arab:"سُبْحَانَ اللَّهِ",uz:"Alloh pokodir",target:33},
+  {name:"Alhamdulilloh",arab:"اَلْحَمْدُ لِلَّهِ",uz:"Barcha hamd Allohga",target:33},
+  {name:"Allohu Akbar",arab:"اَللَّهُ أَكْبَرُ",uz:"Alloh buyukdir",target:34},
+  {name:"La ilaha illalloh",arab:"لَا إِلٰهَ إِلَّا اللَّهُ",uz:"Allohdan boshqa iloh yo'q",target:100},
+  {name:"Astaghfirulloh",arab:"أَسْتَغْفِرُ اللَّهَ",uz:"Allohdan mag'firat so'rayman",target:100},
+  {name:"Sallallohu alayhi vasallam",arab:"صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ",uz:"Payg'ambarimizga salovat",target:100},
+  {name:"La hawla wa la quwwata",arab:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",uz:"Kuch-quvvat faqat Allohda",target:33},
+  {name:"Bismillah",arab:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",uz:"Mehribon va Rahmdil Alloh nomi bilan",target:21},
+  {name:"Ya Hayyu Ya Qayyum",arab:"يَا حَيُّ يَا قَيُّومُ",uz:"Ey Tirik, Ey Barqaror Zot",target:40},
+  {name:"Hasbunallah",arab:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",uz:"Alloh bizga yetarli",target:33},
+];
+
+const HADISLAR=[
+  {t:"Rasululloh ﷺ: 'Kimki Allohga va oxirat kuniga ishonsa, mehmoniga izzat ko'rsatsin.'",s:"Buxoriy va Muslim"},
+  {t:"Rasululloh ﷺ: 'Tabassum bilan qarama-qarshi kelmoq — sadaqadir.'",s:"Tirmiziy"},
+  {t:"Rasululloh ﷺ: 'Ilm olish har bir musulmon erkak va ayolga farzdir.'",s:"Ibn Moja"},
+  {t:"Rasululloh ﷺ: 'Kimki insonga rahm qilmasa, Alloh ham unga rahm qilmas.'",s:"Buxoriy"},
+  {t:"Rasululloh ﷺ: 'Jannat onalarning oyoqlari ostidadir.'",s:"Nasaiy, Ibn Moja"},
+  {t:"Rasululloh ﷺ: 'Kuchli kishi — g'azab paytida o'zini tiyuvchi kishidir.'",s:"Buxoriy va Muslim"},
+  {t:"Rasululloh ﷺ: 'Sizlarning eng yaxshingiz — xulq-atvor jihatidan eng yaxshingizdir.'",s:"Buxoriy"},
+  {t:"Rasululloh ﷺ: 'Har bir yaxshi amal — sadaqadir.'",s:"Buxoriy"},
+  {t:"Rasululloh ﷺ: 'Hayo imonning bir bo'lagidir.'",s:"Buxoriy"},
+  {t:"Rasululloh ﷺ: 'Din nasihatdir.'",s:"Muslim"},
+  {t:"Rasululloh ﷺ: 'Amallarda eng yaxshi — doimiy qilinganidur, garchi oz bo'lsa ham.'",s:"Buxoriy va Muslim"},
+  {t:"Rasululloh ﷺ: 'Kimki fajr namazini o'qisa, Allohning zimmasidadir.'",s:"Muslim"},
+  {t:"Rasululloh ﷺ: 'Alloh chiroyli, chiroylini sevadi.'",s:"Muslim"},
+  {t:"Rasululloh ﷺ: 'Muslmon musulmonning akasidur.'",s:"Buxoriy"},
+  {t:"Rasululloh ﷺ: 'Qo'shningga aziyat bermaslik — imonning bir bo'lagidir.'",s:"Buxoriy"},
+];
+
+const NAMES99=[
+  {ar:"الله",uz:"Alloh",n:1},{ar:"الرَّحْمَٰن",uz:"Ar-Rahmaan — Mehribon",n:2},{ar:"الرَّحِيم",uz:"Ar-Rahiym — Rahmdil",n:3},
+  {ar:"الْمَلِك",uz:"Al-Malik — Podshoh",n:4},{ar:"الْقُدُّوس",uz:"Al-Quddus — Muqaddas",n:5},{ar:"السَّلَام",uz:"As-Salaam — Tinchlik",n:6},
+  {ar:"الْمُؤْمِن",uz:"Al-Mumin — Ishonch beruvchi",n:7},{ar:"الْعَزِيز",uz:"Al-Aziyz — Qudratli",n:8},{ar:"الْجَبَّار",uz:"Al-Jabbaar",n:9},
+  {ar:"الْخَالِق",uz:"Al-Xooliq — Yaratuvchi",n:10},{ar:"الْغَفَّار",uz:"Al-Gaffaar — Mag'firatchi",n:11},{ar:"الرَّزَّاق",uz:"Ar-Razzooq — Rizq",n:12},
+  {ar:"الْفَتَّاح",uz:"Al-Fattaah — Ochuvchi",n:13},{ar:"الْعَلِيم",uz:"Al-Aliym — Biluvchi",n:14},{ar:"السَّمِيع",uz:"As-Samiiy — Eshituvchi",n:15},
+  {ar:"الْبَصِير",uz:"Al-Basiyr — Ko'ruvchi",n:16},{ar:"الْحَكِيم",uz:"Al-Hakiym — Donishmand",n:17},{ar:"الْكَرِيم",uz:"Al-Kariym — Saxiy",n:18},
+  {ar:"الرَّقِيب",uz:"Ar-Raqiyb — Kuzatuvchi",n:19},{ar:"الْمُجِيب",uz:"Al-Mujiyb — Ijabot qiluvchi",n:20},
+  {ar:"اللَّطِيف",uz:"Al-Latiif — Mehribon",n:21},{ar:"الْوَدُود",uz:"Al-Vaduud — Sevuvchi",n:22},
+  {ar:"الْحَيّ",uz:"Al-Hayy — Tirik",n:23},{ar:"الْقَيُّوم",uz:"Al-Qayyum — Barqaror",n:24},
+  {ar:"الْغَفُور",uz:"Al-Gofuur — Kechiruvchi",n:25},{ar:"الشَّكُور",uz:"Ash-Shakuur — Shukr qabul",n:26},
+  {ar:"الْعَلِيّ",uz:"Al-Aliy — Oliy",n:27},{ar:"الْعَظِيم",uz:"Al-Aziym — Buyuk",n:28},
+  {ar:"التَّوَّاب",uz:"At-Tavvoob — Tavbani qabul",n:29},{ar:"الْعَفُوّ",uz:"Al-Afuvv — Avf etuvchi",n:30},
+  {ar:"النُّور",uz:"An-Nuur — Nur",n:31},{ar:"الْهَادِي",uz:"Al-Hoodiiy — Hidoyat",n:32},
+  {ar:"الْوَاحِد",uz:"Al-Voohid — Yagona",n:33},{ar:"الصَّمَد",uz:"As-Samad — Ehtiyojsiz",n:34},
+  {ar:"الرَّءُوف",uz:"Ar-Rauuf — Shafqatli",n:35},{ar:"الْبَرّ",uz:"Al-Barr — Yaxshi",n:36},
+  {ar:"الْأَوَّل",uz:"Al-Avval — Birinchi",n:37},{ar:"الْآخِر",uz:"Al-Oxir — Oxirgi",n:38},
+  {ar:"الْوَكِيل",uz:"Al-Vakiyl — Vakil",n:39},{ar:"الْقَوِيّ",uz:"Al-Qaviy — Kuchli",n:40},
+];
+
+const KITOBLAR=[
+  {t:"Qur'oni Karim (O'zbekcha)",a:"Alloh taolo",icon:"📖",pdf:"https://ia600202.us.archive.org/7/items/QuranUzbek/QuranUzbek.pdf"},
+  {t:"Sahih al-Buxoriy",a:"Imom al-Buxoriy",icon:"📚",pdf:"https://ia904703.us.archive.org/14/items/sahih-al-bukhari-arabic-english/sahih-al-bukhari-arabic-english.pdf"},
+  {t:"Sahih Muslim",a:"Imom Muslim",icon:"📚",pdf:"https://ia800208.us.archive.org/8/items/SahihMuslimArabicEnglish/SahihMuslim-ArabicEnglish.pdf"},
+  {t:"Riyozus-Solihiyn",a:"Imom an-Navaviy",icon:"📗",pdf:"https://ia803404.us.archive.org/11/items/riyadh-us-saliheen-english-arabic/RiyadhUsSaliheen-EnglishArabic.pdf"},
+  {t:"Ar-Rahiqul Maxhtum",a:"S.R.al-Muborakfuriy",icon:"🌙",pdf:"https://ia800305.us.archive.org/17/items/TheSealedNectar/The-Sealed-Nectar.pdf"},
+  {t:"Payg'ambarlar tarixi",a:"Ibn Kasir",icon:"🕋",pdf:"https://ia800409.us.archive.org/21/items/StoriesOfTheProphets_Ibn_Kathir/StoriesOfTheProphets_IbnKathir.pdf"},
+];
+
+const ISLOM_INFO=[
+  {icon:"☪️",title:"Islom dini nima?",body:"Islom — Alloh taoloning barcha payg'ambarlarga yuborgan dinidir. 'Islom' so'zi arabcha bo'lib, 'tinchlik', 'itoat etish' degan ma'noni anglatadi. Bugungi kunda 2 milliarddan ortiq musulmon bor."},
+  {icon:"🕋",title:"Islomning 5 ustuni",body:"1. Kalima shahodat\n2. Namoz — kuniga 5 mahal\n3. Ro'za — Ramazon oyida\n4. Zakot — mol-mulkdan beriladigan soliq\n5. Haj — hayoti davomida bir marta Makkaga borish"},
+  {icon:"📖",title:"Qur'oni Karim",body:"Qur'on — Alloh taoloning so'zi. Jabroil (a.s.) orqali Muhammad ﷺ ga 23 yil mobaynida nozil qilingan. 114 sura va 6236 oyatdan iborat."},
+  {icon:"🌙",title:"Ramazon oyi",body:"Ramazon — hijriy taqvimning 9-oyi. Bu oyda ro'za tutish farz. Qur'on shu oyda nozil bo'lgan. Laylatul-Qadr so'nggi 10 kunida."},
+  {icon:"🤲",title:"Namoz va uning ahamiyati",body:"Namoz islomning ikkinchi ustuni. Kuniga 5 mahal o'qiladi: Bomdod, Peshin, Asr, Shom, Xufton. Namoz Alloh bilan bandaning bevosita suhbatidir."},
+  {icon:"💰",title:"Zakot",body:"Zakot — mol-mulkining bir qismini muhtojlarga berish. Nisob miqdori (85 gramm oltin) bo'lsa va 1 yil o'tgan bo'lsa, 2.5% zakot beriladi."},
+  {icon:"🌍",title:"Islom tarixi",body:"Islom 610-yilda Makkada boshlandi. 622-yilda Madinaga hijrat. 630-yilda Makka fath etildi. Muhammad ﷺ 632-yilda vafot etdilar."},
+  {icon:"🧠",title:"Ilm va Islom",body:"Islomda ilm olish farz. Qur'ondagi birinchi so'z 'Iqra' — 'O'qi'. Rasululloh ﷺ: 'Ilm olish har bir musulmonga farzdir' dedilar."},
+];
+
+const DUOLAR=[
+  {title:"Uyg'onganda",arab:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا",tr:"Alhamdulillahil-laziy ahyaanaa ba'da maa amaatanaa",uz:"Bizni tiriltirgani uchun barcha hamdu sano Allohga!"},
+  {title:"Ovqat oldidan",arab:"بِسْمِ اللَّهِ",tr:"Bismillah",uz:"Alloh nomi bilan"},
+  {title:"Ovqatdan keyin",arab:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا",tr:"Alhamdulillahil-laziy at'amanaa wa saqaanaa",uz:"Bizni oziqlantirgan Allohga hamd"},
+  {title:"Uxlashdan oldin",arab:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",tr:"Bismika Allohumma amuutu wa ahyaa",uz:"Allohim, Sening isming bilan o'laman va yashayman"},
+  {title:"Uydan chiqishda",arab:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ",tr:"Bismillahi tawaqqaltu 'alallah",uz:"Alloh nomi bilan, Allohga tayanaman"},
+  {title:"Masjidga kirishda",arab:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",tr:"Allohumma-ftah liy abwaaba rahmatik",uz:"Allohim, menga rahmat eshiklarini och"},
+  {title:"Safarga chiqqanda",arab:"اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا",tr:"Allohumma hawwin 'alaynaa safaranaa",uz:"Allohim, bizga safarimizni osonlashtir"},
+  {title:"Tashvish paytida",arab:"لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ",tr:"Laa ilaaha illaa anta subhaanaka innii kuntu minaz-zaalimiin",uz:"Senden boshqa iloh yo'q, Sen pokdir, men zolimlardan bo'ldim"},
+];
+
+const ARABIC_HARFLAR=[
+  {ar:"ا",n:"Alif",t:"A"},{ar:"ب",n:"Bo",t:"B"},{ar:"ت",n:"To",t:"T"},{ar:"ث",n:"Sa",t:"S"},
+  {ar:"ج",n:"Jim",t:"J"},{ar:"ح",n:"Ha",t:"H"},{ar:"خ",n:"Xa",t:"X"},{ar:"د",n:"Dol",t:"D"},
+  {ar:"ذ",n:"Zol",t:"Z"},{ar:"ر",n:"Ro",t:"R"},{ar:"ز",n:"Zayn",t:"Z"},{ar:"س",n:"Sin",t:"S"},
+  {ar:"ش",n:"Shin",t:"Sh"},{ar:"ص",n:"Sod",t:"S"},{ar:"ض",n:"Dod",t:"D"},{ar:"ط",n:"To",t:"T"},
+  {ar:"ظ",n:"Zo",t:"Z"},{ar:"ع",n:"Ayn",t:"'a"},{ar:"غ",n:"G'ayn",t:"G'"},{ar:"ف",n:"Fo",t:"F"},
+  {ar:"ق",n:"Qof",t:"Q"},{ar:"ك",n:"Kof",t:"K"},{ar:"ل",n:"Lom",t:"L"},{ar:"م",n:"Mim",t:"M"},
+  {ar:"ن",n:"Nun",t:"N"},{ar:"ه",n:"Ha",t:"H"},{ar:"و",n:"Vov",t:"V/U"},{ar:"ي",n:"Yo",t:"Y/I"},
+];
+
+const TAJWID=[
+  {t:"Nun sakin va tanvin (4 hukm)",b:"1. Izhor — hiqum harflarida aniq o'qiladi\n2. Idg'om — qo'shilib o'qiladi\n3. Iqlab — ب da nun m kabi\n4. Ixfo — qolgan harflarda yarim o'qiladi"},
+  {t:"Madd (cho'zish) turlari",b:"• Madd Tabii: 2 harakat\n• Madd Wajib Muttasil: 4-5 harakat\n• Madd Lazim: 6 harakat"},
+  {t:"Shadda (ّ) qoidasi",b:"Harfni ikki marta o'qish belgisi. Masalan: مُحَمَّد = Muhammad"},
+  {t:"Qalqala harflari",b:"5 harf sukun bilan kelganda titrash bilan o'qiladi:\nق ط ب ج د"},
+  {t:"Tafxim va Tarqiq",b:"Tafxim — qalin: ص ض ط ظ غ خ ق\nTarqiq — ingichka: qolgan barcha harflar"},
+];
+
+const QL_VIDEOS=[
+  {icon:"📖",t:"Arabcha harflar — Dars 1",s:"Boshlang'ich",l:"https://www.youtube.com/embed/9KkDVqcKkZg"},
+  {icon:"🔤",t:"Harakat va unlilar — Dars 2",s:"Boshlang'ich",l:"https://www.youtube.com/embed/Jkrj13EMBOA"},
+  {icon:"📚",t:"Tajvid asoslari",s:"O'rta daraja",l:"https://www.youtube.com/embed/P3cFqNl-KhQ"},
+  {icon:"⭐",t:"Fotiha surasi to'g'ri o'qish",s:"Amaliy",l:"https://www.youtube.com/embed/JvBlxFuFNDQ"},
+];
+
+const QUIZ_BASE=[
+  {q:"Islomning nechta ustuni bor?",opts:["3","4","5","6"],a:2},
+  {q:"Qur'on nechta suradan iborat?",opts:["113","114","115","116"],a:1},
+  {q:"Ramazon hijriy taqvimning nechinchi oyidir?",opts:["7","8","9","10"],a:2},
+  {q:"Islomda kuniga necha marta namoz o'qiladi?",opts:["3","4","5","6"],a:2},
+  {q:"Qur'onning birinchi surasi?",opts:["Baqara","Fotiha","Ixlos","Nasr"],a:1},
+  {q:"Muhammad ﷺ qaysi shaharda tug'ilgan?",opts:["Madina","Taif","Makka","Jidda"],a:2},
+  {q:"Hijrat qaysi yilda sodir bo'lgan?",opts:["610","622","630","632"],a:1},
+  {q:"Zakot necha foiz beriladi?",opts:["1%","2%","2.5%","5%"],a:2},
+  {q:"Qur'onda nechta payg'ambar nomi zikr etilgan?",opts:["20","23","25","30"],a:2},
+  {q:"Islomning muqaddas shahri?",opts:["Istanbul","Qohira","Makka","Bag'dod"],a:2},
+  {q:"Laylatul-Qadr qaysi oyda?",opts:["Sha'bon","Ramazon","Muharram","Rajab"],a:1},
+  {q:"Eng katta gunoh nima?",opts:["Yolg'on","Shirk","Ribo","O'g'irlik"],a:1},
+  {q:"Muhammad ﷺ necha yoshida payg'ambarlik boshladi?",opts:["35","40","45","50"],a:1},
+  {q:"Allohning 99 ismi nima deyiladi?",opts:["Asmaul Husna","Kalima","Shahodat","Tahlil"],a:0},
+  {q:"Iyd al-Fitr qaysi oydan keyin keladi?",opts:["Sha'bon","Rajab","Ramazon","Zulhijja"],a:2},
+  {q:"Qurbon Hayiti qachon?",opts:["1-Shavvol","10-Zulhijja","1-Muharram","15-Ramazon"],a:1},
+  {q:"Qur'onning oxirgi surasi?",opts:["Ixlos","Falaq","Nos","Nasr"],a:2},
+  {q:"Ka'ba qaysi shaharda?",opts:["Madina","Quddus","Makka","Mina"],a:2},
+  {q:"Muhammad ﷺ necha yoshida vafot etdilar?",opts:["60","63","65","70"],a:1},
+  {q:"Islomning ikkinchi muqaddas shahri?",opts:["Quddus","Bag'dod","Madina","Makka"],a:2},
+  {q:"Masjid al-Haram qaysi shaharda?",opts:["Madina","Quddus","Makka","Taif"],a:2},
+  {q:"Qaysi sura 'Qur'onning onasi' deb ataladi?",opts:["Baqara","Fotiha","Yosin","Ixlos"],a:1},
+  {q:"Qaysi sura 'Qur'onning yuragi' deb ataladi?",opts:["Baqara","Fotiha","Yosin","Ixlos"],a:2},
+  {q:"Ayatul Kursi qaysi surada?",opts:["Fotiha","Baqara","Oli Imron","Niso"],a:1},
+  {q:"Islomda birinchi muazzin kim?",opts:["Bilol ibn Raboh","Abu Bakr","Umar","Ali"],a:0},
+  {q:"Qur'on necha yilda nozil bo'lgan?",opts:["10","20","23","30"],a:2},
+  {q:"Islomda ichish harom bo'lgan narsa?",opts:["Suv","Choy","Spirt","Limon"],a:2},
+  {q:"Islomning birinchi xalifasi?",opts:["Umar","Usmon","Ali","Abu Bakr"],a:3},
+  {q:"'Siddiq' laqabi kimga berilgan?",opts:["Umar","Usmon","Abu Bakr","Ali"],a:2},
+  {q:"Makka fath etilgan yil?",opts:["610","622","628","630"],a:3},
+  {q:"Haj qaysi oyda bo'ladi?",opts:["Ramazon","Shavvol","Zulqa'da","Zulhijja"],a:3},
+  {q:"'Subhanalloh' nima ma'noni anglatadi?",opts:["Alloh ulug'","Alloh pokdir","Alloh katta","Alloh rahimli"],a:1},
+  {q:"'Alhamdulillah' nima ma'noni anglatadi?",opts:["Alloh pokdir","Alloh ulug'","Barcha hamdu sano Allohga","Allohga tawaqqul"],a:2},
+  {q:"'Allohu Akbar' nima ma'noni anglatadi?",opts:["Alloh pokdir","Alloh rahimlidir","Alloh eng katta/ulug'","Alloh bittadir"],a:2},
+  {q:"Qur'on necha juzga bo'lingan?",opts:["20","25","30","114"],a:2},
+  {q:"Ro'zaning boshlanish vaqti?",opts:["Bomdod azoni","Quyosh chiqishida","Yarim tunda","Peshin"],a:0},
+  {q:"Ro'za qachon ochiladi?",opts:["Quyosh botganda","Peshin vaqtida","Asr vaqtida","Xufton"],a:0},
+  {q:"Laylatul-Qadr qancha oyga teng?",opts:["100 oy","1000 oy","10000 oy","100000 oy"],a:1},
+  {q:"'Faruq' laqabi kimga berilgan?",opts:["Umar ibn Xattob","Usmon","Abu Bakr","Ali"],a:0},
+  {q:"Fotiha surasi necha oyatdan iborat?",opts:["5","6","7","8"],a:2},
+];
+
+const RECITERS=[
+  {name:"Abdul Basit",server:"https://download.quranicaudio.com/quran/abdulbaset/"},
+  {name:"Mishary Rashid",server:"https://server8.mp3quran.net/afs/"},
+  {name:"Saad Al-Ghamdi",server:"https://server7.mp3quran.net/s_gmd/"},
+  {name:"Alafasy",server:"https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"},
+];
+let currentReciter=1;
+
+// ═══════════ STATE ═══════════
+let tCounts=TASBEHLAR.map(()=>0);
+let currentPageId='home';
+let namozMode='daily';
+let hadisIdx=0;
+let ramazonInterval=null;
+let quizData=[],currentLevel=1,levelIdx=0,levelQs=[],qScore=0,qStreak=0,qTotal=0,qAnswered=false;
+let namozTimings={};
+
+// ═══════════ HIJRI ═══════════
+function toHijri(date){
+  const hM=["Muharram","Safar","Rabiul Avval","Rabiul Oxir","Jumadal Ulo","Jumadal Oxira","Rajab","Sha'bon","Ramazon","Shavvol","Zulqa'da","Zulhijja"];
+  const jd=Math.floor(date.getTime()/86400000)+2440587.5;
+  let l=Math.floor(jd)-1948440+10632,n=Math.floor((l-1)/10631);
+  l=l-10631*n+354;
+  const j=Math.floor((10985-l)/5965)?Math.floor((10985-l)/5965):Math.floor((l-29)/354);
+  l=l-Math.floor(354*j+Math.floor((3+11*j)/30));
+  const m=Math.floor((l-1)/30),d=l-Math.floor(m*29.5+0.5);
+  return{year:30*n+j+1,month:m,day:d,monthName:hM[m-1]||"---"};
+}
+function showHijriHeader(){
+  const h=toHijri(new Date());
+  document.getElementById('hijri-badge').textContent=`📅 ${h.day} ${h.monthName} ${h.year} H`;
+}
+
+// ═══════════ PAGE NAV ═══════════
+function openPage(id){
+  document.getElementById('app-header').style.display='none';
+  document.getElementById('main-menu').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.style.display='block';pg.classList.add('active');}
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  const bnMap={'namoz':'bn-namoz','tasbeh':'bn-tasbeh','quron-zam':'bn-quron','quron-uzb':'bn-quron','quron-ara':'bn-quron','ai':'bn-ai'};
+  const bnTarget=bnMap[id];
+  if(bnTarget)document.getElementById(bnTarget)?.classList.add('active');
+  currentPageId=id;
+  onLoad(id);
+  if(pg)pg.scrollTop=0;
+}
+
+function backHome(){
+  if(ramazonInterval){clearInterval(ramazonInterval);ramazonInterval=null;}
+  ['aud-zam','aud-uzb','aud-ara'].forEach(id=>{const a=document.getElementById(id);if(a){a.pause();a.src='';}});
+  document.querySelectorAll('.page').forEach(p=>{p.style.display='none';p.classList.remove('active');});
+  document.getElementById('app-header').style.display='block';
+  document.getElementById('main-menu').style.display='grid';
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('bn-home').classList.add('active');
+  currentPageId='home';
+  showHijriHeader();
+}
+
+function onLoad(id){
+  if(id==='namoz'){initCity();fetchNamoz();}
+  if(id==='tasbeh')renderTasbeh();
+  if(id==='quron-zam')renderSuraList('zam');
+  if(id==='quron-uzb')renderSuraList('uzb');
+  if(id==='quron-ara'){renderReciterBtns();renderSuraList('ara');}
+  if(id==='duolar')renderDuolar();
+  if(id==='hadislar')showHadis();
+  if(id==='hijri')renderHijri();
+  if(id==='ramazon')loadRamazon();
+  if(id==='ism99')renderNames();
+  if(id==='kitoblar')renderKitoblar();
+  if(id==='islomdin')renderIslom();
+  if(id==='quiz')restartQuiz();
+  if(id==='quronlearn')renderQuronLearn();
+  if(id==='notif')initNotif();
+  if(id==='comments')loadLocalComments();
+}
+
+// ═══════════ NAMOZ ═══════════
+function initCity(){
+  const c=localStorage.getItem('city')||'Tashkent';
+  const s=document.getElementById('citySelect');
+  if(s)s.value=c;
+}
+function saveCity(){localStorage.setItem('city',document.getElementById('citySelect').value);}
+async function fetchNamoz(){
+  const city=document.getElementById('citySelect').value;
+  const el=document.getElementById('namoz-result');
+  el.innerHTML='<div class="loading">⏳ Yuklanmoqda...</div>';
+  const now=new Date();
+  let url=`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Uzbekistan&method=3`;
+  if(namozMode==='monthly')url=`https://api.aladhan.com/v1/calendarByCity/${now.getFullYear()}/${now.getMonth()+1}?city=${city}&country=Uzbekistan&method=3`;
+  try{
+    const r=await fetch(url);const d=await r.json();
+    renderNamoz(d.data);
+  }catch(e){el.innerHTML='<div class="loading">❌ Internet aloqasini tekshiring.</div>';}
+}
+function renderNamoz(data){
+  let html=`<table><tr><th>Sana</th><th>Bomdod</th><th>Peshin</th><th>Asr</th><th>Shom</th><th>Xufton</th></tr>`;
+  if(namozMode==='daily'){html+=nrow(data.date.readable,data.timings,true);}
+  else{data.forEach(day=>{const t=new Date().getDate()===parseInt(day.date.gregorian.day);html+=nrow(day.date.gregorian.day,day.timings,t);});}
+  document.getElementById('namoz-result').innerHTML=html+'</table>';
+}
+function nrow(d,t,today){
+  return`<tr${today?' class="today"':''}><td style="font-weight:${today?700:400};white-space:nowrap">${d}</td><td>${t.Fajr.split(' ')[0]}</td><td>${t.Dhuhr.split(' ')[0]}</td><td>${t.Asr.split(' ')[0]}</td><td>${t.Maghrib.split(' ')[0]}</td><td>${t.Isha.split(' ')[0]}</td></tr>`;
+}
+function setNamozMode(m,btn){
+  namozMode=m;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  fetchNamoz();
+}
+
+// ═══════════ POKLANISH ═══════════
+function showTahorat(g){
+  document.getElementById('vm').style.display=g==='male'?'block':'none';
+  document.getElementById('vf').style.display=g==='female'?'block':'none';
+  document.getElementById('bm').classList.toggle('active',g==='male');
+  document.getElementById('bf').classList.toggle('active',g==='female');
+  document.getElementById('tahorat-txt').textContent=g==='male'?'Erkaklar uchun tahorat olish darsligi':'Ayollar uchun tahorat olish darsligi';
+}
+
+// ═══════════ TASBEH ═══════════
+function renderTasbeh(){
+  document.getElementById('tasbeh-grid').innerHTML=TASBEHLAR.map((t,i)=>{
+    const pct=Math.min(100,Math.round((tCounts[i]/t.target)*100));
+    const done=tCounts[i]>=t.target;
+    return`<div class="tasbeh-card">
+      <div class="t-arab">${t.arab}</div>
+      <div class="t-name">${t.name}</div>
+      <div class="t-uz">${t.uz}</div>
+      <div class="t-bottom">
+        <div>
+          <span class="t-count" id="tc-${i}">${tCounts[i]}</span>
+          <span class="t-target"> / ${t.target}</span>
+          ${done?'<span class="done-badge">✓ Tugadi</span>':''}
+        </div>
+        <div class="t-controls">
+          <button class="btn-rst" onclick="resetT(${i})">↺</button>
+          <button class="btn-tap" onclick="tapT(${i})">+</button>
+        </div>
+      </div>
+      <div class="t-prog"><div class="t-fill" id="tf-${i}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+function tapT(i){
+  if(tCounts[i]<TASBEHLAR[i].target)tCounts[i]++;
+  document.getElementById('tc-'+i).textContent=tCounts[i];
+  const pct=Math.min(100,Math.round((tCounts[i]/TASBEHLAR[i].target)*100));
+  document.getElementById('tf-'+i).style.width=pct+'%';
+  if(navigator.vibrate)navigator.vibrate(25);
+}
+function resetT(i){tCounts[i]=0;renderTasbeh();}
+
+// ═══════════ RECITER ═══════════
+function renderReciterBtns(){
+  document.getElementById('reciter-section').style.display='block';
+  document.getElementById('reciter-row').innerHTML=RECITERS.map((r,i)=>`
+    <button class="reciter-btn ${i===currentReciter?'active':''}" onclick="selectReciter(${i})">${r.name}</button>`).join('');
+}
+function selectReciter(i){
+  currentReciter=i;
+  document.querySelectorAll('.reciter-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  const a=document.getElementById('aud-ara');if(a){a.pause();a.src='';}
+}
+
+// ═══════════ QURON AUDIO ═══════════
+function getAudioUrl(num, mode){
+  const padded=String(num).padStart(3,'0');
+  if(mode==='uzb') return `https://cdn.islamic.network/quran/audio-surah/128/uz.muhammad_sodik_muhammad_yusuf-laqa/${num}.mp3`;
+  if(mode==='ara'){
+    const s=RECITERS[currentReciter].server;
+    if(s.includes('islamic.network')) return s+num+'.mp3';
+    return s+padded+'.mp3';
+  }
+  return `https://server8.mp3quran.net/afs/${padded}.mp3`;
+}
+
+// ═══════════ QURON ═══════════
+function getSuras(mode){if(mode==='zam')return SURAS.filter(s=>s.n>=87);return SURAS;}
+function renderSuraList(mode){
+  const list=getSuras(mode);
+  const el=document.getElementById('q'+mode+'-list');
+  const content=document.getElementById('q'+mode+'-content');
+  if(!el)return;
+  content.innerHTML='';
+  let modeInfo='';
+  if(mode==='uzb') modeInfo=`<div class="mode-info">🌍 Faqat <b>o'zbekcha tarjima</b> ko'rsatiladi va o'zbek tilida audio eshitiladi</div>`;
+  if(mode==='ara') modeInfo=`<div class="mode-info">🕋 Faqat <b>arabcha matn</b> ko'rsatiladi va arabcha qiroat eshitiladi</div>`;
+  if(mode==='zam') modeInfo=`<div class="mode-info">📖 Arabcha matn va o'zbekcha tarjima birgalikda</div>`;
+  el.innerHTML=modeInfo+`<input class="sura-search" placeholder="Sura qidirish..." oninput="filterSuras('${mode}',this.value)">
+    <div class="surah-grid" id="sg-${mode}">${list.map(s=>`
+      <div class="surah-item" onclick="openSura(${s.n},'${mode}')">
+        <div class="si-num">${s.n}</div>
+        <div style="font-family:'Amiri',serif;font-size:17px;color:var(--gold);direction:rtl;margin-bottom:3px">${s.arab}</div>
+        <div class="si-name">${s.name}</div>
+      </div>`).join('')}</div>`;
+}
+function filterSuras(mode,q){
+  const list=getSuras(mode);
+  const filtered=list.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())||s.n.toString().includes(q));
+  const el=document.getElementById('sg-'+mode);
+  el.innerHTML=filtered.map(s=>`<div class="surah-item" onclick="openSura(${s.n},'${mode}')">
+    <div class="si-num">${s.n}</div>
+    <div style="font-family:'Amiri',serif;font-size:17px;color:var(--gold);direction:rtl;margin-bottom:3px">${s.arab}</div>
+    <div class="si-name">${s.name}</div></div>`).join('');
+}
+async function openSura(num, mode){
+  const s=SURAS.find(x=>x.n===num)||{n:num,name:'Sura '+num,arab:'',juz:'-',joy:'-',ayat:'-'};
+  const listEl=document.getElementById('q'+mode+'-list');
+  const content=document.getElementById('q'+mode+'-content');
+  const ab=document.getElementById('ab-'+mode);
+  const al=document.getElementById('al-'+mode);
+  const aud=document.getElementById('aud-'+mode);
+  listEl.style.display='none';
+  ab.style.display='block';
+  al.textContent=`${s.name} surasi`;
+  const audioUrl=getAudioUrl(num, mode);
+  aud.src=audioUrl;aud.load();aud.play().catch(()=>{});
+  content.innerHTML='<div class="loading">⏳ Yuklanmoqda...</div>';
+  const allSuras=getSuras(mode);
+  const idx=allSuras.findIndex(x=>x.n===num);
+  const prev=allSuras[idx-1],next=allSuras[idx+1];
+  const backFn=`document.getElementById('q${mode}-list').style.display='block';document.getElementById('q${mode}-content').innerHTML='';document.getElementById('ab-${mode}').style.display='none';const a=document.getElementById('aud-${mode}');if(a){a.pause();a.src='';}`;
+  try{
+    let arabAyats=[],uzbAyats=[];
+    if(mode==='ara'||mode==='zam'){const ra=await fetch(`https://api.alquran.cloud/v1/surah/${num}/ar.alafasy`);const da=await ra.json();arabAyats=da.data?.ayahs||[];}
+    if(mode==='uzb'||mode==='zam'){const ru=await fetch(`https://api.alquran.cloud/v1/surah/${num}/uz.sodik`);const du=await ru.json();uzbAyats=du.data?.ayahs||[];}
+    let ayatHtml='';
+    const total=Math.max(arabAyats.length,uzbAyats.length);
+    for(let i=0;i<total;i++){
+      const arabText=arabAyats[i]?.text||'';
+      const uzbText=uzbAyats[i]?.text||'';
+      if(mode==='ara'){
+        ayatHtml+=`<div class="ayat-block"><div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:8px;direction:rtl"><div class="ayat-arab-only">${arabText}</div><span class="ayat-num" style="flex-shrink:0;margin-top:6px;direction:ltr">${i+1}</span></div></div>`;
+      } else if(mode==='uzb'){
+        ayatHtml+=`<div class="ayat-block"><div style="display:flex;align-items:flex-start;gap:8px"><span class="ayat-num" style="flex-shrink:0;margin-top:2px">${i+1}</span><div class="ayat-uzb-text">${uzbText}</div></div></div>`;
+      } else {
+        ayatHtml+=`<div class="ayat-block"><div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:8px;direction:rtl;margin-bottom:8px"><div class="ayat-arab-combo">${arabText}</div><span class="ayat-num" style="flex-shrink:0;margin-top:6px;direction:ltr">${i+1}</span></div><div style="display:flex;align-items:flex-start;gap:8px"><div class="ayat-uzb-text" style="color:rgba(240,192,64,0.75);font-style:italic">${uzbText}</div></div></div>`;
+      }
+    }
+    content.innerHTML=`
+      <div class="sura-hdr">
+        <div class="sura-hdr-arab">${s.arab||''}</div>
+        <h3>${s.n}. ${s.name}</h3>
+        <div class="meta-row">
+          <span class="meta-badge">📍 ${s.joy}</span>
+          <span class="meta-badge">${s.ayat} oyat</span>
+          <span class="meta-badge">${s.juz}-juz</span>
+        </div>
+      </div>
+      ${num!==9?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':''}
+      ${ayatHtml}
+      <div class="surah-nav">
+        <button class="surah-nav-btn" onclick="openSura(${prev?prev.n:0},'${mode}')" ${!prev?'disabled':''}>← ${prev?prev.name:''}</button>
+        <button class="surah-nav-btn" onclick="openSura(${next?next.n:0},'${mode}')" ${!next?'disabled':''}>  ${next?next.name:''} →</button>
+      </div>
+      <div style="margin-top:10px;text-align:center">
+        <button onclick="${backFn}" style="background:rgba(6,30,60,0.6);border:1px solid var(--border2);color:var(--text);padding:12px 22px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif">← Suralar ro'yxati</button>
+      </div>`;
+    content.scrollTop=0;
+  }catch(e){content.innerHTML=`<div class="loading">❌ Yuklab bo'lmadi. Internet aloqasini tekshiring.</div>`;}
+}
+
+// ═══════════ DUOLAR ═══════════
+function renderDuolar(){
+  document.getElementById('duolar-list').innerHTML=DUOLAR.map(d=>`
+    <div class="dua-card">
+      <div class="dua-title">🤲 ${d.title}</div>
+      <div class="dua-arab">${d.arab}</div>
+      <div class="dua-tr">${d.tr}</div>
+      <div class="dua-uz">${d.uz}</div>
+    </div>`).join('');
+}
+
+// ═══════════ HADISLAR ═══════════
+function showHadis(){
+  document.getElementById('hadis-txt').textContent=HADISLAR[hadisIdx].t;
+  document.getElementById('hadis-src').textContent='📚 '+HADISLAR[hadisIdx].s;
+  document.getElementById('hadis-ctr').textContent=(hadisIdx+1)+'/'+HADISLAR.length;
+}
+function nextHadis(){hadisIdx=(hadisIdx+1)%HADISLAR.length;showHadis();}
+function prevHadis(){hadisIdx=(hadisIdx-1+HADISLAR.length)%HADISLAR.length;showHadis();}
+
+// ═══════════ HIJRIY ═══════════
+function renderHijri(){
+  const now=new Date(),h=toHijri(now);
+  document.getElementById('h-day').textContent=h.day;
+  document.getElementById('h-month').textContent=h.monthName;
+  document.getElementById('h-year').textContent=h.year+' Hijriy';
+  document.getElementById('h-greg').textContent='Milodiy: '+now.toLocaleDateString('uz-UZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const events=[
+    {icon:"🌙",name:"Ramazon oyi",date:"9-Ramazon"},{icon:"⭐",name:"Laylatul-Qadr",date:"27-Ramazon"},
+    {icon:"🎉",name:"Ramazon Hayiti",date:"1-Shavvol"},{icon:"🐑",name:"Qurbon Hayiti",date:"10-Zulhijja"},
+    {icon:"🕌",name:"Yangi Hijriy Yil",date:"1-Muharram"},{icon:"✨",name:"Mavlud an-Nabiy ﷺ",date:"12-Rabiul Avval"}
+  ];
+  document.getElementById('hijri-events').innerHTML=events.map(e=>`
+    <div class="event-item"><div class="event-icon">${e.icon}</div>
+    <div><div class="event-name">${e.name}</div><div class="event-date">${e.date}</div></div></div>`).join('');
+}
+
+// ═══════════ RAMAZON ═══════════
+async function loadRamazon(){
+  const city=document.getElementById('ram-city').value;
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Uzbekistan&method=3`);
+    const d=await r.json(),t=d.data.timings;
+    document.getElementById('r-sahur').textContent=t.Fajr.split(' ')[0];
+    document.getElementById('r-iftor').textContent=t.Maghrib.split(' ')[0];
+    document.getElementById('r-peshin').textContent=t.Dhuhr.split(' ')[0];
+    document.getElementById('r-asr').textContent=t.Asr.split(' ')[0];
+    startRamTimer(t.Fajr.split(' ')[0],t.Maghrib.split(' ')[0]);
+  }catch(e){}
+}
+function startRamTimer(sahur,iftor){
+  if(ramazonInterval)clearInterval(ramazonInterval);
+  function upd(){
+    const now=new Date();
+    const[sh,sm]=sahur.split(':').map(Number),[ih,im]=iftor.split(':').map(Number);
+    const sT=new Date();sT.setHours(sh,sm,0,0);
+    const iT=new Date();iT.setHours(ih,im,0,0);
+    let diff,label,status,prog;
+    if(now<sT){diff=sT-now;label="Sahuriga";status="🌙 Tungi vaqt";prog=0;}
+    else if(now<iT){diff=iT-now;label="Iftorga";status="🌅 Ro'za vaqti";prog=((now-sT)/(iT-sT))*100;}
+    else{diff=86400000-(now-sT);label="Ertangi sahuriga";status="🌆 Iftor bo'ldi";prog=100;}
+    const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    document.getElementById('ram-countdown').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    document.getElementById('ram-label').textContent=label+' qoldi';
+    document.getElementById('ram-status').textContent=status;
+    document.getElementById('ram-prog').style.width=Math.min(prog,100)+'%';
+  }
+  upd();ramazonInterval=setInterval(upd,1000);
+}
+
+// ═══════════ QIBLA ═══════════
+function findQibla(){
+  if(!navigator.geolocation){alert('Geolokatsiya qo\'llab-quvvatlanmaydi');return;}
+  document.getElementById('qibla-note').textContent='📍 Joylashuv aniqlanmoqda...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude,lon=pos.coords.longitude;
+    const dLon=(39.8579-lon)*Math.PI/180;
+    const lat1=lat*Math.PI/180,lat2=21.3891*Math.PI/180;
+    const y=Math.sin(dLon)*Math.cos(lat2);
+    const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon);
+    const bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+    document.getElementById('qibla-deg').textContent=Math.round(bearing)+'°';
+    document.getElementById('qibla-note').textContent=`Joylashuv: ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`;
+    document.getElementById('qibla-arrow').style.transform=`rotate(${bearing}deg)`;
+  },()=>{document.getElementById('qibla-note').textContent='❌ Ruxsat berilmadi.';});
+}
+
+// ═══════════ 99 ISM ═══════════
+function renderNames(){
+  document.getElementById('names-grid').innerHTML=NAMES99.map(n=>`
+    <div class="name-card">
+      <div class="nc-num">${n.n}</div>
+      <div class="nc-arab">${n.ar}</div>
+      <div class="nc-uz">${n.uz}</div>
+    </div>`).join('');
+}
+
+// ═══════════ KITOBLAR ═══════════
+function renderKitoblar(){
+  document.getElementById('kitoblar-list').innerHTML=KITOBLAR.map(k=>`
+    <div class="book-item" onclick="window.open('${k.pdf}','_blank')">
+      <div class="bi-icon">${k.icon}</div>
+      <div style="flex:1"><div class="bi-title">${k.t}</div><div class="bi-author">✍️ ${k.a}</div></div>
+      <div class="bi-arr">›</div>
+    </div>`).join('');
+}
+
+// ═══════════ ISLOM ═══════════
+function renderIslom(){
+  document.getElementById('islom-list').innerHTML=ISLOM_INFO.map((item,i)=>`
+    <div class="islam-card">
+      <div class="ic-hdr" onclick="toggleIslom(${i})">
+        <span class="ic-icon">${item.icon}</span>
+        <span class="ic-title">${item.title}</span>
+        <span style="color:var(--gold)" id="iarr${i}">▼</span>
+      </div>
+      <div class="ic-body" id="ibody${i}">${item.body.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+}
+function toggleIslom(i){
+  const b=document.getElementById('ibody'+i);b.classList.toggle('open');
+  document.getElementById('iarr'+i).textContent=b.classList.contains('open')?'▲':'▼';
+}
+
+// ═══════════ AI ═══════════
+async function sendAI(){
+  const inp=document.getElementById('ai-input'),txt=inp.value.trim();
+  if(!txt)return;inp.value='';
+  const chat=document.getElementById('ai-chat');
+  chat.innerHTML+=`<div class="ai-user">${txt}</div>`;
+  chat.innerHTML+=`<div class="ai-typing" id="ai-typing">✍️ Javob yozilmoqda...</div>`;
+  chat.scrollTop=chat.scrollHeight;
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:"Siz islomiy bilimlar bo'yicha mutaxassis yordamchisiz. O'zbek tilida javob bering. Qur'on va hadis asosida aniq, qisqa va foydali javob bering.",messages:[{role:"user",content:txt}]})});
+    const data=await res.json();
+    document.getElementById('ai-typing')?.remove();
+    const ans=data.content?data.content[0].text:"Xatolik yuz berdi.";
+    chat.innerHTML+=`<div class="ai-bot">${ans.replace(/\n/g,'<br>')}</div>`;
+  }catch(e){
+    document.getElementById('ai-typing')?.remove();
+    chat.innerHTML+=`<div class="ai-bot">⚠️ Internet aloqasini tekshiring.</div>`;
+  }
+  chat.scrollTop=chat.scrollHeight;
+}
+function askAI(txt){document.getElementById('ai-input').value=txt;sendAI();}
+
+// ═══════════ QUIZ ═══════════
+function buildQuiz(){let a=[];while(a.length<500)a=[...a,...QUIZ_BASE.map(q=>({...q}))];return a.slice(0,500).sort(()=>Math.random()-.5);}
+function restartQuiz(){currentLevel=1;qScore=0;qStreak=0;qTotal=0;quizData=buildQuiz();startLevel();}
+function startLevel(){
+  levelQs=quizData.slice((currentLevel-1)*10,currentLevel*10);levelIdx=0;
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-card').style.display='block';
+  updateStats();showQ();
+}
+function nextLevel(){if(currentLevel<50){currentLevel++;startLevel();}}
+function updateStats(){
+  document.getElementById('qScore').textContent=qScore;
+  document.getElementById('qTotal').textContent=qTotal;
+  document.getElementById('qStreak').textContent=qStreak;
+  document.getElementById('qLevelTxt').textContent='Level '+currentLevel;
+  document.getElementById('qLevelInfo').textContent=levelIdx+'/10';
+  document.getElementById('qLevelProg').style.width=(levelIdx/10*100)+'%';
+}
+function showQ(){
+  if(levelIdx>=levelQs.length){showResult();return;}
+  const q=levelQs[levelIdx];
+  document.getElementById('qNum').textContent=`Level ${currentLevel} — ${levelIdx+1}/10`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qOptions').innerHTML=q.opts.map((o,i)=>`<button class="q-opt" onclick="answerQ(${i})">${o}</button>`).join('');
+  document.getElementById('qNext').style.display='none';
+  qAnswered=false;updateStats();
+}
+function answerQ(i){
+  if(qAnswered)return;qAnswered=true;qTotal++;
+  const q=levelQs[levelIdx];
+  const opts=document.querySelectorAll('.q-opt');
+  opts[q.a].classList.add('correct');
+  if(i===q.a){qScore++;qStreak++;if(navigator.vibrate)navigator.vibrate([40,20,40]);}
+  else{opts[i].classList.add('wrong');qStreak=0;}
+  updateStats();document.getElementById('qNext').style.display='block';
+}
+function nextQuiz(){levelIdx++;showQ();}
+function showResult(){
+  document.getElementById('quiz-card').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  const pct=Math.round((qScore/(qTotal||1))*100);
+  const emoji=pct>=90?'🏆':pct>=70?'⭐':pct>=50?'📚':'💪';
+  const msg=pct>=90?'Ajoyib natija!':pct>=70?'Yaxshi! Davom eting.':pct>=50?'O\'rtacha. Ko\'proq o\'rganing!':'Yana harakat qiling!';
+  document.getElementById('qResScore').textContent=qScore+'/10 ('+pct+'%)';
+  document.getElementById('qResEmoji').textContent=emoji;
+  document.getElementById('qResMsg').textContent=msg;
+  document.getElementById('qResLevel').textContent=currentLevel<50?`Keyingi: Level ${currentLevel+1}`:'🎉 Barcha level tugadi!';
+}
+
+// ═══════════ QURON LEARN ═══════════
+function renderQuronLearn(){renderHarflar();renderTajwid();renderVideos();}
+function setQLTab(tab,btn){
+  document.querySelectorAll('.ql-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('ql-harflar').style.display=tab==='harflar'?'block':'none';
+  document.getElementById('ql-tajwid').style.display=tab==='tajwid'?'block':'none';
+  document.getElementById('ql-darslar').style.display=tab==='darslar'?'block':'none';
+}
+function renderHarflar(){
+  document.getElementById('ql-harflar').innerHTML=`<p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-weight:600">Harfga bosing — ovozi chiqadi 🔊</p>
+    <div class="harflar-grid">${ARABIC_HARFLAR.map((h,i)=>`<div class="harf-card" onclick="showHarf(${i})"><span class="harf-arab">${h.ar}</span><span class="harf-name">${h.n}</span></div>`).join('')}</div>
+    <div class="harf-detail" id="harf-detail"></div>`;
+}
+function showHarf(i){
+  const h=ARABIC_HARFLAR[i];
+  const d=document.getElementById('harf-detail');d.style.display='block';
+  d.innerHTML=`<div style="font-family:'Amiri',serif;font-size:80px;color:var(--gold);margin-bottom:8px">${h.ar}</div>
+    <div style="font-family:'Cinzel',serif;font-size:20px;font-weight:700;margin-bottom:5px">${h.n}</div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:14px">Transliteratsiya: <strong style="color:var(--gold)">${h.t}</strong></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center"><div style="font-family:'Amiri',serif;font-size:24px;color:var(--gold)">${h.ar}َ</div><div style="font-size:10px;color:var(--muted);font-weight:600">Fatha (${h.t}a)</div></div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center"><div style="font-family:'Amiri',serif;font-size:24px;color:var(--gold)">${h.ar}ِ</div><div style="font-size:10px;color:var(--muted);font-weight:600">Kasra (${h.t}i)</div></div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center"><div style="font-family:'Amiri',serif;font-size:24px;color:var(--gold)">${h.ar}ُ</div><div style="font-size:10px;color:var(--muted);font-weight:600">Damma (${h.t}u)</div></div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center"><div style="font-family:'Amiri',serif;font-size:24px;color:var(--gold)">${h.ar}ْ</div><div style="font-size:10px;color:var(--muted);font-weight:600">Sukun (${h.t})</div></div>
+    </div>
+    <button class="harf-audio-btn" onclick="playHarf('${h.n}')">🔊 ${h.n} ovozini eshitish</button>`;
+  d.scrollIntoView({behavior:'smooth'});
+  playHarf(h.n);
+}
+function playHarf(name){
+  const u=new SpeechSynthesisUtterance(name);u.lang='ar-SA';u.rate=0.7;
+  window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+}
+function renderTajwid(){
+  document.getElementById('ql-tajwid').innerHTML=TAJWID.map(r=>`
+    <div class="tajwid-card"><div class="tj-title">📌 ${r.t}</div><div class="tj-body">${r.b.replace(/\n/g,'<br>')}</div></div>`).join('');
+}
+function renderVideos(){
+  document.getElementById('ql-darslar').innerHTML=QL_VIDEOS.map(v=>`
+    <div class="vid-item" onclick="openVid('${v.l}','${v.t}')">
+      <div style="font-size:26px">${v.icon}</div>
+      <div><div class="vi-title">${v.t}</div><div class="vi-sub">${v.s}</div></div>
+    </div>`).join('')+'<div id="vid-area"></div>';
+}
+function openVid(link,title){
+  const w=document.getElementById('vid-area');
+  w.innerHTML=`<div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;font-family:'Cinzel',serif">${title}</div>
+    <div style="position:relative;padding-bottom:56.25%;border-radius:var(--r2);overflow:hidden;border:1px solid var(--border2);box-shadow:var(--shadow-gold)">
+    <iframe src="${link}" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none"></iframe></div>`;
+  w.scrollIntoView({behavior:'smooth'});
+}
+
+// ═══════════ NOTIF ═══════════
+function initNotif(){
+  const s=document.getElementById('notif-status');
+  if(!('Notification' in window)){s.textContent='❌ Brauzer bildirishnomani qo\'llab-quvvatlamaydi';return;}
+  if(Notification.permission==='granted')s.textContent='✅ Bildirishnomaga ruxsat berilgan';
+  else if(Notification.permission==='denied')s.textContent='❌ Brauzer sozlamalaridan yoqing.';
+  else s.textContent='⚠️ Bildirishnomaga ruxsat kerak';
+  loadNotifTimings();
+}
+function reqNotif(){Notification.requestPermission().then(()=>initNotif());}
+async function loadNotifTimings(){
+  const city=localStorage.getItem('city')||'Tashkent';
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Uzbekistan&method=3`);
+    const d=await r.json();namozTimings=d.data.timings;renderNotif();
+  }catch(e){}
+}
+function renderNotif(){
+  const nl=[{n:"Bomdod",k:"Fajr",icon:"🌅"},{n:"Peshin",k:"Dhuhr",icon:"☀️"},{n:"Asr",k:"Asr",icon:"🌤"},{n:"Shom",k:"Maghrib",icon:"🌇"},{n:"Xufton",k:"Isha",icon:"🌙"}];
+  document.getElementById('notif-list').innerHTML=nl.map(n=>{
+    const t=namozTimings[n.k]?namozTimings[n.k].split(' ')[0]:'--:--';
+    const on=localStorage.getItem('notif_'+n.k)==='1';
+    return`<div class="notif-row">
+      <div><div class="notif-name">${n.icon} ${n.n}</div><div class="notif-time">${t}</div></div>
+      <button class="toggle ${on?'on':''}" id="nt_${n.k}" onclick="toggleNotif('${n.k}','${t}',this)"></button>
+    </div>`;
+  }).join('');
+}
+function toggleNotif(key,time,btn){
+  const isOn=!btn.classList.contains('on');btn.classList.toggle('on',isOn);
+  localStorage.setItem('notif_'+key,isOn?'1':'0');
+  if(isOn&&Notification.permission==='granted'){
+    const[h,m]=time.split(':').map(Number);const nt=new Date();nt.setHours(h,m,0,0);
+    const diff=nt-new Date();if(diff>0)setTimeout(()=>new Notification('🕌 Namoz vaqti!',{body:`${key} namozi vaqti — ${time}`}),diff);
+  }
+}
+
+// ═══════════ COMMENTS ═══════════
+function loadLocalComments(){
+  const data=JSON.parse(localStorage.getItem('comments')||'[]');
+  const el=document.getElementById('commentsList');
+  if(!data.length){el.innerHTML='<p style="text-align:center;color:var(--muted);padding:20px;font-weight:600">Hozircha izoh yo\'q.</p>';return;}
+  el.innerHTML=data.slice().reverse().map(c=>`
+    <div class="comment-item">
+      <div class="ci-hdr"><span class="ci-user">👤 ${c.user}</span><span class="ci-time">${c.time}</span></div>
+      <div class="ci-body">${c.text}</div>
+    </div>`).join('');
+}
+function sendComment(){
+  const n=document.getElementById('commentName').value.trim()||'Mehmon';
+  const t=document.getElementById('commentText').value.trim();
+  if(!t)return;
+  const data=JSON.parse(localStorage.getItem('comments')||'[]');
+  data.push({user:n,text:t,time:new Date().toLocaleString('uz-UZ')});
+  localStorage.setItem('comments',JSON.stringify(data));
+  document.getElementById('commentName').value='';
+  document.getElementById('commentText').value='';
+  loadLocalComments();
+}
+
+// ═══════════ PWA ═══════════
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-btn').style.display='flex';});
+window.addEventListener('appinstalled',()=>{document.getElementById('install-btn').style.display='none';});
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}}
+
+// INIT
+showHijriHeader();
+</script>
+</body>
+</html>
